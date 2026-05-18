@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>OneAtlas – Templates Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#F97316;--orange-2:#EA6C0A;--orange-l:#FFF3E8;--orange-m:#FDBA74;
+  --green:#84CC16;--green-2:#6BAF10;--green-l:#F0FDE4;--green-d:#3F6212;
+  --text:#111111;--text-2:#333;--text-3:#555;--text-4:#888;--text-5:#bbb;
+  --bg:#F5F5F5;--surface:#fff;--border:#E5E5E5;--border-2:#D4D4D4;
+  --r:8px;--r-lg:12px;--r-xl:16px;--r-2xl:24px;--r-pill:100px;
+  --font:'Inter',sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:#fff;color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ═══════════════════════════════════════
+   NAVBAR — exact Base44 structure
+═══════════════════════════════════════ */
+nav{
+  position:sticky;top:0;z-index:500;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1400px;margin:0 auto;
+  padding:0 24px;
+  height:56px;
+  display:flex;align-items:center;gap:0;
+}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;margin-right:32px}
+.nav-logo-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--orange),#FBBF24);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.nav-logo-icon svg{width:18px;height:18px;fill:white}
+.nav-logo-name{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-0.3px}
+
+.nav-links{display:flex;align-items:center;gap:0;flex:1}
+.nav-item{position:relative}
+.nav-link{
+  display:flex;align-items:center;gap:4px;
+  padding:8px 14px;font-size:14px;color:var(--text-2);font-weight:400;
+  cursor:pointer;border:none;background:none;font-family:var(--font);
+  white-space:nowrap;border-radius:var(--r);
+  transition:background 0.15s,color 0.15s;
+}
+.nav-link:hover{background:#F5F5F5;color:var(--text)}
+.nav-link svg{width:12px;height:12px;transition:transform 0.2s;flex-shrink:0;opacity:0.5}
+.nav-item.open>.nav-link svg{transform:rotate(180deg)}
+.nav-link-plain{font-size:14px;color:var(--text-2);font-weight:400;padding:8px 14px;cursor:pointer;border-radius:var(--r);transition:background 0.15s;white-space:nowrap;text-decoration:none;display:block}
+.nav-link-plain:hover{background:#F5F5F5;color:var(--text)}
+
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.nav-globe{width:36px;height:36px;border-radius:var(--r-pill);border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:background 0.15s}
+.nav-globe:hover{background:#F5F5F5}
+.btn-start{
+  background:var(--green);color:var(--green-d);
+  border:none;border-radius:var(--r-pill);
+  padding:8px 20px;font-size:14px;font-weight:600;
+  cursor:pointer;font-family:var(--font);
+  transition:background 0.15s,transform 0.15s;
+  white-space:nowrap;
+}
+.btn-start:hover{background:var(--green-2);color:#fff;transform:scale(1.02)}
+
+/* ─── DROPDOWNS ─── */
+.dropdown{
+  position:absolute;top:calc(100% + 8px);left:0;
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  box-shadow:0 8px 32px rgba(0,0,0,0.12),0 2px 8px rgba(0,0,0,0.06);
+  opacity:0;pointer-events:none;transform:translateY(-6px);
+  transition:opacity 0.18s var(--ease),transform 0.18s var(--ease);
+  z-index:600;
+}
+.nav-item.open .dropdown{opacity:1;pointer-events:all;transform:translateY(0)}
+
+/* Product dropdown */
+.dd-product{width:620px;padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.dd-item{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:var(--r-lg);cursor:pointer;text-decoration:none;transition:background 0.15s}
+.dd-item:hover{background:#F9F9F9}
+.dd-item-icon{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--orange)}
+.dd-item-icon svg{width:20px;height:20px}
+.dd-item-title{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px}
+.dd-item-desc{font-size:12px;color:var(--text-4);line-height:1.45}
+
+/* Use Cases dropdown */
+.dd-usecases{width:480px;padding:20px 24px}
+.dd-uc-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-bottom:16px}
+.dd-uc-col-head{font-size:11px;font-weight:600;color:var(--text-4);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:10px}
+.dd-uc-link{display:block;font-size:13.5px;color:var(--text-2);padding:5px 0;cursor:pointer;transition:color 0.15s;text-decoration:none}
+.dd-uc-link:hover{color:var(--orange)}
+.dd-uc-footer{border-top:1px solid var(--border);padding-top:14px;margin-top:4px}
+.dd-uc-see-all{font-size:13.5px;color:var(--orange);font-weight:500;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:4px}
+.dd-uc-see-all:hover{color:var(--orange-2)}
+
+/* Resources dropdown */
+.dd-resources{width:540px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+
+/* ═══════════════════════════════════════
+   HERO — Base44 marketplace style
+═══════════════════════════════════════ */
+.hero{
+  background:linear-gradient(160deg, #FFF5EE 0%, #FFF0E5 25%, #FFFBF0 55%, #F8FFF0 80%, #F5FFEA 100%);
+  padding:60px 24px 80px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;right:-200px;top:-200px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(249,115,22,0.15),rgba(132,204,22,0.08),transparent 70%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;left:-100px;bottom:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(132,204,22,0.12),transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1400px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,5vw,68px);font-weight:800;color:var(--text);letter-spacing:-2.5px;line-height:1.05;margin-bottom:18px}
+.hero-sub{font-size:17px;color:var(--text-3);max-width:560px;line-height:1.7;margin-bottom:36px;font-weight:400}
+.hero-search-wrap{position:relative;max-width:580px}
+.hero-search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--text-4);pointer-events:none}
+.hero-search{
+  width:100%;padding:16px 20px 16px 50px;
+  border:1.5px solid var(--border);border-radius:var(--r-pill);
+  background:#fff;font-size:15px;color:var(--text);font-family:var(--font);
+  outline:none;transition:border-color 0.15s,box-shadow 0.15s;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+.hero-search:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(249,115,22,0.1)}
+.hero-search::placeholder{color:var(--text-4)}
+
+/* ═══════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════ */
+.main{max-width:1400px;margin:0 auto;padding:48px 24px 80px}
+
+/* ─── SECTION HEADER ─── */
+.sec-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px}
+.sec-title{font-size:28px;font-weight:800;color:var(--text);letter-spacing:-0.8px}
+.view-all{font-size:14px;color:var(--text-3);font-weight:400;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:4px;transition:color 0.15s}
+.view-all:hover{color:var(--orange)}
+.view-all svg{width:14px;height:14px}
+
+/* ═══════════════════════════════════════
+   BROWSE BY CATEGORY — exact Base44
+═══════════════════════════════════════ */
+.cat-section{margin-bottom:60px}
+.cat-section>.sec-header .sec-title{font-size:22px;font-weight:700;letter-spacing:-0.4px}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+@media(max-width:1200px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:768px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+
+.cat-card{
+  background:#F7F7F7;border:1.5px solid transparent;border-radius:12px;
+  padding:20px 16px;cursor:pointer;
+  transition:border-color 0.2s,background 0.2s,transform 0.2s;
+  display:flex;flex-direction:column;gap:10px;
+  min-height:110px;justify-content:flex-end;
+}
+.cat-card:hover{background:#fff;border-color:var(--border-2);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.07)}
+.cat-icon{color:var(--orange);margin-bottom:2px}
+.cat-icon svg{width:22px;height:22px;stroke:var(--orange);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat-name{font-size:14px;font-weight:600;color:var(--text);line-height:1.3}
+.cat-count{font-size:13px;color:var(--text-4);font-weight:400}
+
+.show-more{margin-top:16px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text-3);cursor:pointer;border:none;background:none;font-family:var(--font);padding:4px 0;transition:color 0.15s}
+.show-more:hover{color:var(--text)}
+.extra-cats{display:none}
+.extra-cats.visible{display:contents}
+
+/* ═══════════════════════════════════════
+   TEMPLATE GRID — exact Base44
+═══════════════════════════════════════ */
+.tpl-section{margin-bottom:72px}
+.tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+@media(max-width:1024px){.tpl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tpl-grid{grid-template-columns:1fr}}
+
+/* ─── CARD ─── */
+.tpl-card{
+  background:#fff;border:none;border-radius:22px;overflow:hidden;
+  cursor:pointer;display:flex;flex-direction:column;
+  transition:transform 0.3s var(--ease),box-shadow 0.3s var(--ease);
+  position:relative;
+  box-shadow:0 2px 12px rgba(0,0,0,0.07),0 1px 3px rgba(0,0,0,0.05);
+}
+.tpl-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,0.14),0 4px 16px rgba(0,0,0,0.07)}
+
+/* Image area */
+.tpl-img{
+  position:relative;width:100%;padding-top:66%;
+  overflow:hidden;flex-shrink:0;background:#F0F0F0;
+}
+.tpl-img-inner{
+  position:absolute;inset:0;overflow:hidden;
+  transition:transform 0.4s var(--ease);
+}
+.tpl-card:hover .tpl-img-inner{transform:scale(1.04)}
+.tpl-img-inner>*{width:100%;height:100%;display:block}
+
+/* ─── HOVER OVERLAY ─── */
+.tpl-hover-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,0.52);
+  opacity:0;pointer-events:none;
+  transition:opacity 0.3s ease-out;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  z-index:5;
+}
+.tpl-card:hover .tpl-hover-overlay{opacity:1;pointer-events:all}
+.tpl-overlay-btn{
+  border:none;border-radius:100px;
+  font-family:var(--font);font-size:14px;font-weight:600;
+  cursor:pointer;padding:10px 22px;
+  opacity:0;transform:translateY(15px);
+  transition:opacity 0.3s ease-out,transform 0.3s ease-out,background 0.15s;
+}
+.tpl-card:hover .tpl-overlay-btn{opacity:1;transform:translateY(0)}
+.tpl-card:hover .tpl-overlay-btn:nth-child(1){transition-delay:0.04s}
+.tpl-card:hover .tpl-overlay-btn:nth-child(2){transition-delay:0.1s}
+.tpl-btn-use{
+  background:#111;color:#fff;
+  box-shadow:0 4px 16px rgba(0,0,0,0.35);
+}
+.tpl-btn-use:hover{background:#000}
+.tpl-btn-view{
+  background:#fff;color:#111;
+  box-shadow:0 2px 10px rgba(0,0,0,0.18);
+}
+.tpl-btn-view:hover{background:#F5F5F5}
+
+/* Info below */
+.tpl-info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px;background:#fff;flex-shrink:0}
+.tpl-row1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tpl-name{font-size:16px;font-weight:600;color:var(--text);letter-spacing:-0.3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpl-free{font-size:14px;font-weight:500;color:var(--text-3);flex-shrink:0}
+.tpl-meta{font-size:13px;color:var(--text-4);display:flex;align-items:center;gap:4px}
+.tpl-meta-dot{font-size:10px}
+
+/* ─── WORKSPACE PAGE ─── */
+#workspace-page{
+  position:fixed;inset:0;z-index:2000;background:#F0F2F5;
+  display:none;flex-direction:row;
+  font-family:var(--font);
+}
+#workspace-page.visible{display:flex}
+
+/* Workspace sidebar */
+.ws-sidebar{
+  width:260px;flex-shrink:0;
+  background:#fff;border-right:1px solid #E5E7EB;
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  box-shadow:2px 0 8px rgba(0,0,0,0.04);
+}
+.ws-top{padding:16px 16px 12px;border-bottom:1px solid #F3F4F6}
+.ws-logo{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.ws-logo-icon{
+  width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(135deg,var(--orange),#FBBF24);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ws-logo-icon svg{width:16px;height:16px;fill:white}
+.ws-logo-name{font-size:15px;font-weight:700;color:#111;letter-spacing:-0.3px}
+.ws-workspace-sel{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;
+  padding:8px 12px;cursor:pointer;
+}
+.ws-workspace-sel-left{display:flex;align-items:center;gap:8px}
+.ws-ws-avatar{
+  width:24px;height:24px;border-radius:6px;
+  background:linear-gradient(135deg,#8B5CF6,#6D28D9);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.ws-workspace-name{font-size:13px;font-weight:600;color:#111}
+.ws-workspace-chevron{color:#9CA3AF}
+
+.ws-nav-section{padding:8px 8px 4px}
+.ws-nav-label{font-size:10.5px;font-weight:600;color:#9CA3AF;letter-spacing:0.5px;text-transform:uppercase;padding:8px 8px 4px}
+.ws-nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:8px;
+  font-size:13.5px;color:#374151;cursor:pointer;
+  transition:background 0.12s,color 0.12s;margin-bottom:1px;
+}
+.ws-nav-item svg{width:15px;height:15px;flex-shrink:0;opacity:0.7}
+.ws-nav-item:hover{background:#F9FAFB;color:#111}
+.ws-nav-item.ws-active{background:#FFF3E8;color:var(--orange);font-weight:500}
+.ws-nav-item.ws-active svg{opacity:1}
+
+.ws-bottom{margin-top:auto;padding:12px;border-top:1px solid #F3F4F6}
+.ws-upgrade{
+  background:linear-gradient(135deg,#FFF3E8,#FFF);
+  border:1px solid #FDBA74;border-radius:10px;
+  padding:12px;display:flex;align-items:center;gap:10px;
+  cursor:pointer;
+}
+.ws-upgrade-icon{
+  width:28px;height:28px;border-radius:7px;
+  background:linear-gradient(135deg,var(--orange),#FBBF24);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ws-upgrade-icon svg{width:14px;height:14px;fill:white}
+.ws-upgrade-text{font-size:12px;font-weight:600;color:#111;line-height:1.35}
+.ws-upgrade-sub{font-size:11px;font-weight:400;color:#888}
+.ws-profile-row{display:flex;align-items:center;gap:8px;padding:8px 4px 0}
+.ws-profile-av{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#6366F1,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.ws-profile-name{font-size:13px;font-weight:500;color:#111;flex:1}
+.ws-profile-icons{display:flex;gap:4px}
+.ws-profile-icons button{border:none;background:none;cursor:pointer;width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#9CA3AF;transition:background 0.12s}
+.ws-profile-icons button:hover{background:#F3F4F6;color:#374151}
+
+/* Workspace main area */
+.ws-main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+
+/* Loading screen */
+#ws-loading{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#F0F2F5;padding:48px;
+}
+.ws-loading-logo{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,var(--orange),#FBBF24);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;
+  box-shadow:0 8px 24px rgba(249,115,22,0.3);
+  animation:wsLogoPulse 2s ease-in-out infinite;
+}
+.ws-loading-logo svg{width:28px;height:28px;fill:white}
+@keyframes wsLogoPulse{0%,100%{transform:scale(1);box-shadow:0 8px 24px rgba(249,115,22,0.3)}50%{transform:scale(1.06);box-shadow:0 12px 32px rgba(249,115,22,0.45)}}
+.ws-loading-title{font-size:22px;font-weight:700;color:#111;letter-spacing:-0.5px;margin-bottom:8px}
+.ws-loading-step{font-size:14px;color:#888;margin-bottom:32px;min-height:20px;text-align:center}
+.ws-progress-bar{width:320px;height:4px;background:#E5E7EB;border-radius:100px;overflow:hidden}
+.ws-progress-fill{height:100%;background:linear-gradient(90deg,var(--orange),#FBBF24);border-radius:100px;width:0%;transition:width 0.4s ease}
+
+/* App content area */
+#ws-app-content{display:none;flex:1;flex-direction:column}
+#ws-app-content.visible{display:flex}
+.ws-topbar{
+  background:#fff;border-bottom:1px solid #E5E7EB;
+  height:52px;display:flex;align-items:center;padding:0 24px;gap:12px;
+  flex-shrink:0;
+}
+.ws-topbar-title{font-size:15px;font-weight:600;color:#111;letter-spacing:-0.2px}
+.ws-topbar-breadcrumb{font-size:13px;color:#9CA3AF;display:flex;align-items:center;gap:6px}
+.ws-topbar-breadcrumb svg{width:13px;height:13px}
+.ws-topbar-actions{margin-left:auto;display:flex;gap:8px}
+.ws-topbar-btn{
+  border:1px solid #E5E7EB;background:#fff;color:#374151;
+  border-radius:8px;padding:6px 14px;font-size:13px;font-weight:500;
+  cursor:pointer;font-family:var(--font);
+  display:flex;align-items:center;gap:6px;
+  transition:all 0.12s;
+}
+.ws-topbar-btn:hover{background:#F9FAFB;border-color:#D1D5DB}
+.ws-topbar-btn svg{width:14px;height:14px}
+.ws-topbar-btn-primary{background:var(--orange);color:#fff;border-color:var(--orange)}
+.ws-topbar-btn-primary:hover{background:var(--orange-2);border-color:var(--orange-2)}
+
+.ws-content-area{flex:1;overflow-y:auto;padding:24px}
+
+/* Dashboard widgets */
+.ws-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+@media(max-width:900px){.ws-kpi-row{grid-template-columns:repeat(2,1fr)}}
+.ws-kpi{
+  background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:18px;
+  transition:box-shadow 0.2s;
+}
+.ws-kpi:hover{box-shadow:0 4px 16px rgba(0,0,0,0.07)}
+.ws-kpi-label{font-size:12px;color:#9CA3AF;font-weight:500;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.ws-kpi-val{font-size:26px;font-weight:800;color:#111;letter-spacing:-1px;margin-bottom:4px}
+.ws-kpi-trend{font-size:12px;font-weight:500;display:flex;align-items:center;gap:4px}
+.ws-kpi-trend.up{color:#16A34A}
+.ws-kpi-trend.dn{color:#DC2626}
+.ws-kpi-trend svg{width:12px;height:12px}
+.ws-kpi-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ws-kpi-icon svg{width:16px;height:16px}
+
+.ws-row-2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:24px}
+@media(max-width:900px){.ws-row-2{grid-template-columns:1fr}}
+.ws-widget{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:18px}
+.ws-widget-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ws-widget-title{font-size:14px;font-weight:600;color:#111;letter-spacing:-0.2px}
+.ws-widget-action{font-size:12px;color:var(--orange);font-weight:500;cursor:pointer}
+
+.ws-bar-chart{display:flex;align-items:flex-end;gap:8px;height:100px}
+.ws-bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ws-bar{border-radius:4px 4px 0 0;width:100%;transition:opacity 0.15s}
+.ws-bar:hover{opacity:0.8}
+.ws-bar-label{font-size:10px;color:#9CA3AF}
+
+.ws-list-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F9FAFB}
+.ws-list-item:last-child{border-bottom:none}
+.ws-list-av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.ws-list-title{font-size:13px;font-weight:500;color:#111}
+.ws-list-sub{font-size:11.5px;color:#9CA3AF}
+.ws-list-badge{font-size:11px;padding:3px 8px;border-radius:5px;font-weight:500;flex-shrink:0;margin-left:auto}
+
+.ws-table-wrap{overflow-x:auto}
+.ws-table{width:100%;border-collapse:collapse}
+.ws-table th{font-size:11.5px;font-weight:600;color:#9CA3AF;text-align:left;padding:8px 10px;border-bottom:1px solid #F3F4F6;text-transform:uppercase;letter-spacing:0.4px}
+.ws-table td{font-size:13px;color:#374151;padding:10px;border-bottom:1px solid #F9FAFB}
+.ws-table tr:hover td{background:#FAFAFA}
+.ws-badge{font-size:11px;padding:3px 9px;border-radius:6px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+
+/* Back to marketplace btn — top-left of sidebar */
+.ws-back-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 14px 8px 10px;margin:0 8px 8px;
+  border-radius:8px;border:none;background:none;
+  font-family:var(--font);font-size:13px;font-weight:500;color:#6B7280;
+  cursor:pointer;transition:background 0.12s,color 0.12s;
+  width:calc(100% - 16px);text-align:left;
+}
+.ws-back-btn:hover{background:#F3F4F6;color:#111}
+.ws-back-btn svg{width:15px;height:15px;flex-shrink:0}
+
+/* ═══════════════════════════════════════
+   PREVIEW SVGs — real app UIs
+═══════════════════════════════════════ */
+
+/* ─── FOOTER CTA ─── */
+.footer-cta{
+  background:var(--orange);
+  border-radius:24px;padding:0;overflow:hidden;
+  position:relative;min-height:320px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:0;
+}
+.footer-cta-blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fcb{position:absolute;border-radius:50%;background:rgba(255,255,255,0.12)}
+.fcb1{width:400px;height:400px;left:-100px;top:-100px;animation:fcbFloat 8s ease-in-out infinite}
+.fcb2{width:300px;height:300px;right:-50px;bottom:-100px;animation:fcbFloat 11s ease-in-out infinite reverse}
+.fcb3{width:200px;height:200px;right:30%;top:-60px;animation:fcbFloat 9s ease-in-out infinite 2s}
+@keyframes fcbFloat{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.05) translate(10px,-15px)}}
+.footer-cta-content{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.footer-cta-card{
+  background:#FDF6EE;border-radius:20px;
+  padding:52px 64px;text-align:center;
+  max-width:480px;width:100%;
+  box-shadow:0 8px 40px rgba(0,0,0,0.12);
+}
+.footer-cta-title{font-size:36px;font-weight:800;color:var(--text);letter-spacing:-1.5px;margin-bottom:24px;line-height:1.1}
+.btn-footer{
+  background:var(--text);color:#fff;border:none;border-radius:var(--r-pill);
+  padding:14px 32px;font-size:15px;font-weight:600;cursor:pointer;
+  font-family:var(--font);display:inline-flex;align-items:center;gap:10px;
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.btn-footer:hover{transform:scale(1.03);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.btn-footer-arrow{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--green);display:flex;align-items:center;justify-content:center;
+}
+.btn-footer-arrow svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round}
+
+/* ═══════════════════════════════════════
+   PREVIEW PANEL
+═══════════════════════════════════════ */
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:800;opacity:0;pointer-events:none;transition:opacity 0.25s;backdrop-filter:blur(4px)}
+#overlay.open{opacity:1;pointer-events:all}
+#preview-panel{
+  position:fixed;top:0;right:0;bottom:0;width:min(1100px,96vw);
+  background:#F8F8F8;z-index:801;transform:translateX(110%);
+  transition:transform 0.35s var(--ease);overflow-y:auto;
+  box-shadow:-20px 0 60px rgba(0,0,0,0.15);
+}
+#preview-panel.open{transform:translateX(0)}
+.pv-header{background:#fff;border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.pv-app-name{font-size:17px;font-weight:700;color:var(--text)}
+.pv-creator{font-size:13px;color:var(--text-4);margin-top:2px}
+.pv-hdr-btns{display:flex;align-items:center;gap:10px}
+.btn-use{background:var(--orange);color:#fff;border:none;border-radius:var(--r-pill);padding:9px 22px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:var(--font);transition:background 0.15s}
+.btn-use:hover{background:var(--orange-2)}
+.pv-close{width:34px;height:34px;border-radius:var(--r);border:1px solid var(--border);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:all 0.15s}
+.pv-close:hover{background:#FEE2E2;border-color:#FCA5A5;color:#DC2626}
+.pv-frame{padding:24px;background:#F8F8F8}
+.pv-mockup{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:900px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,0.07)}
+.pv-bar{background:#F5F5F5;padding:8px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border)}
+.pv-dot{width:10px;height:10px;border-radius:50%}
+.pv-url{flex:1;background:#fff;border:1px solid var(--border);border-radius:5px;padding:4px 10px;font-size:11px;color:var(--text-4);margin:0 8px}
+.pv-content{height:480px;display:flex;overflow:hidden}
+.pv-sidebar{width:190px;border-right:1px solid var(--border);background:#fff;padding:12px 0;flex-shrink:0;overflow-y:auto}
+.pv-sb-logo{font-size:13px;font-weight:700;color:var(--text);padding:4px 14px 14px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.pv-sb-sec{font-size:10px;font-weight:600;color:var(--text-4);text-transform:uppercase;letter-spacing:0.6px;padding:10px 14px 4px}
+.pv-sb-item{display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:12.5px;color:var(--text-3);cursor:pointer;transition:all 0.12s}
+.pv-sb-item svg{width:14px;height:14px;flex-shrink:0}
+.pv-sb-item:hover,.pv-sb-item.on{background:var(--orange-l);color:var(--orange)}
+.pv-sb-item.on{font-weight:500}
+.pv-main{flex:1;overflow-y:auto;background:#F8F8F8;padding:20px}
+.pv-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.pv-kpi{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px}
+.pv-kpi-lbl{font-size:11px;color:var(--text-4);margin-bottom:6px}
+.pv-kpi-val{font-size:20px;font-weight:700;color:var(--text)}
+.pv-kpi-trend{font-size:11px;margin-top:3px;font-weight:500}
+.up{color:#16a34a}.dn{color:#DC2626}
+.pv-cards{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:16px}
+.pv-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px}
+.pv-card-title{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.pv-bars{display:flex;align-items:flex-end;gap:4px;height:90px}
+.pv-bar-col{border-radius:3px 3px 0 0;flex:1;transition:opacity 0.2s}
+.pv-bar-col:hover{opacity:0.8}
+.pv-bar-lbl{font-size:9px;color:var(--text-4);text-align:center;margin-top:4px}
+.pv-donut-row{display:flex;align-items:center;gap:12px}
+.pv-legend{display:flex;flex-direction:column;gap:6px}
+.pv-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3)}
+.pv-legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pv-table-wrap{overflow-x:auto}
+.pv-table{width:100%;border-collapse:collapse}
+.pv-table th{font-size:11px;font-weight:600;color:var(--text-4);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+.pv-table td{font-size:12px;color:var(--text-3);padding:8px;border-bottom:1px solid #F8F8F8}
+.pv-badge{font-size:11px;padding:3px 8px;border-radius:5px;font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ WORKSPACE PAGE ═══════════════ -->
+<div id="workspace-page">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="ws-sidebar">
+    <div class="ws-top">
+      <div class="ws-logo">
+        <div class="ws-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7L12 2z"/></svg></div>
+        <span class="ws-logo-name">OneAtlas</span>
+      </div>
+      <div class="ws-workspace-sel">
+        <div class="ws-workspace-sel-left">
+          <div class="ws-ws-avatar">Mw</div>
+          <span class="ws-workspace-name">Megh's Workspace</span>
+        </div>
+        <div class="ws-workspace-chevron">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <button class="ws-back-btn" onclick="closeWorkspace()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to Marketplace
+    </button>
+
+    <div class="ws-nav-section">
+      <div class="ws-nav-item ws-active" onclick="wsNavClick(this,'dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Apps
+      </div>
+      <div class="ws-nav-item" onclick="wsNavClick(this,'superagents')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        Superagents
+      </div>
+    </div>
+
+    <div class="ws-nav-label">Navigate</div>
+    <div class="ws-nav-section">
+      <div class="ws-nav-item" onclick="wsNavClick(this,'home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </div>
+      <div class="ws-nav-item" onclick="wsNavClick(this,'allapps')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        All Apps
+      </div>
+      <div class="ws-nav-item" onclick="wsNavClick(this,'integrations')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        Integrations
+      </div>
+      <div class="ws-nav-item" onclick="wsNavClick(this,'community')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Community
+      </div>
+      <div class="ws-nav-item" onclick="wsNavClick(this,'templates')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Templates
+      </div>
+    </div>
+
+    <div class="ws-nav-label">Favorites</div>
+    <div class="ws-nav-section" style="padding-bottom:8px">
+      <div style="font-size:12.5px;color:#9CA3AF;padding:4px 10px 8px;font-style:italic">No favorites yet</div>
+      <div style="font-size:12px;color:#C4C9D4;padding:0 10px 4px">Add your apps for quick access</div>
+    </div>
+
+    <div class="ws-nav-label">Recents</div>
+    <div class="ws-nav-section">
+      <div class="ws-nav-item ws-active" id="ws-recent-label" onclick="wsNavClick(this,'dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="ws-recent-app-name">Task Management</span>
+      </div>
+    </div>
+
+    <div class="ws-bottom">
+      <div class="ws-upgrade">
+        <div class="ws-upgrade-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div>
+          <div class="ws-upgrade-text">Upgrade your plan</div>
+          <div class="ws-upgrade-sub">Get more out of your apps</div>
+        </div>
+      </div>
+      <div class="ws-profile-row">
+        <div class="ws-profile-av">M</div>
+        <span class="ws-profile-name">Megh</span>
+        <div class="ws-profile-icons">
+          <button title="Language"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></button>
+          <button title="Notifications"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="ws-main">
+    <!-- LOADING SCREEN -->
+    <div id="ws-loading">
+      <div class="ws-loading-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7L12 2z"/></svg>
+      </div>
+      <div class="ws-loading-title">Creating your workspace...</div>
+      <div class="ws-loading-step" id="ws-loading-step">Initializing template...</div>
+      <div class="ws-progress-bar">
+        <div class="ws-progress-fill" id="ws-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- APP CONTENT -->
+    <div id="ws-app-content">
+      <div class="ws-topbar">
+        <div class="ws-topbar-breadcrumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Apps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="ws-topbar-title" id="ws-app-title">Dashboard</div>
+        <div class="ws-topbar-actions">
+          <button class="ws-topbar-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Search
+          </button>
+          <button class="ws-topbar-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Notifications
+          </button>
+          <button class="ws-topbar-btn ws-topbar-btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Feature
+          </button>
+        </div>
+      </div>
+      <div class="ws-content-area" id="ws-content-area">
+        <!-- Content injected by JS per template -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERLAY & PREVIEW PANEL -->
+<div id="overlay" onclick="closePreview()"></div>
+<div id="preview-panel">
+  <div class="pv-header">
+    <div>
+      <div class="pv-app-name" id="pv-title">Template Preview</div>
+      <div class="pv-creator" id="pv-creator">by creator</div>
+    </div>
+    <div class="pv-hdr-btns">
+      <button class="btn-use">Use Template</button>
+      <button class="pv-close" onclick="closePreview()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="pv-frame">
+    <div class="pv-mockup">
+      <div class="pv-bar">
+        <div class="pv-dot" style="background:#EF4444"></div>
+        <div class="pv-dot" style="background:#F59E0B"></div>
+        <div class="pv-dot" style="background:#22C55E"></div>
+        <div class="pv-url">app.oneatlas.io/preview</div>
+      </div>
+      <div class="pv-content">
+        <div class="pv-sidebar">
+          <div class="pv-sb-logo">OneAtlas</div>
+          <div class="pv-sb-sec">Workspace</div>
+          <div class="pv-sb-item on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Dashboard</div>
+          <div class="pv-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Tasks</div>
+          <div class="pv-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Team</div>
+          <div class="pv-sb-sec">Manage</div>
+          <div class="pv-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendar</div>
+          <div class="pv-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</div>
+          <div class="pv-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Reports</div>
+          <div class="pv-sb-sec">Settings</div>
+          <div class="pv-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Integrations</div>
+        </div>
+        <div class="pv-main">
+          <div class="pv-kpis">
+            <div class="pv-kpi"><div class="pv-kpi-lbl">Total Revenue</div><div class="pv-kpi-val">$284K</div><div class="pv-kpi-trend up">↑ 18.4% vs last month</div></div>
+            <div class="pv-kpi"><div class="pv-kpi-lbl">Active Users</div><div class="pv-kpi-val">12,841</div><div class="pv-kpi-trend up">↑ 6.2% vs last month</div></div>
+            <div class="pv-kpi"><div class="pv-kpi-lbl">Completion Rate</div><div class="pv-kpi-val">67.3%</div><div class="pv-kpi-trend dn">↓ 2.1% vs last month</div></div>
+            <div class="pv-kpi"><div class="pv-kpi-lbl">Open Tasks</div><div class="pv-kpi-val">142</div><div class="pv-kpi-trend up">↑ 3 new today</div></div>
+          </div>
+          <div class="pv-cards">
+            <div class="pv-card">
+              <div class="pv-card-title">Monthly Performance <span style="font-size:11px;color:var(--text-4);font-weight:400">Last 7 months</span></div>
+              <div class="pv-bars">
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end"><div class="pv-bar-col" style="height:52%;background:linear-gradient(180deg,#FDBA74,#F97316)"></div><div class="pv-bar-lbl">Oct</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end"><div class="pv-bar-col" style="height:68%;background:linear-gradient(180deg,#FDBA74,#F97316)"></div><div class="pv-bar-lbl">Nov</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end"><div class="pv-bar-col" style="height:45%;background:linear-gradient(180deg,#FDBA74,#F97316)"></div><div class="pv-bar-lbl">Dec</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end"><div class="pv-bar-col" style="height:80%;background:linear-gradient(180deg,#FDBA74,#F97316)"></div><div class="pv-bar-lbl">Jan</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end"><div class="pv-bar-col" style="height:72%;background:linear-gradient(180deg,#A3E635,#84CC16)"></div><div class="pv-bar-lbl">Feb</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end"><div class="pv-bar-col" style="height:91%;background:linear-gradient(180deg,#A3E635,#84CC16)"></div><div class="pv-bar-lbl">Mar</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end"><div class="pv-bar-col" style="height:100%;background:linear-gradient(180deg,#F97316,#EA6C0A)"></div><div class="pv-bar-lbl">Apr</div></div>
+              </div>
+            </div>
+            <div class="pv-card">
+              <div class="pv-card-title">Task Distribution</div>
+              <div class="pv-donut-row">
+                <svg width="90" height="90" viewBox="0 0 90 90">
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="#E5E5E5" stroke-width="14"/>
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="#F97316" stroke-width="14" stroke-dasharray="113 113" stroke-dashoffset="0" transform="rotate(-90 45 45)"/>
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="#84CC16" stroke-width="14" stroke-dasharray="68 158" stroke-dashoffset="-113" transform="rotate(-90 45 45)"/>
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="#FDBA74" stroke-width="14" stroke-dasharray="45 181" stroke-dashoffset="-181" transform="rotate(-90 45 45)"/>
+                  <text x="45" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#111" font-family="Inter">142</text>
+                </svg>
+                <div class="pv-legend">
+                  <div class="pv-legend-item"><div class="pv-legend-dot" style="background:#F97316"></div>In Progress · 50%</div>
+                  <div class="pv-legend-item"><div class="pv-legend-dot" style="background:#84CC16"></div>Backlog · 30%</div>
+                  <div class="pv-legend-item"><div class="pv-legend-dot" style="background:#FDBA74"></div>Review · 20%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pv-card">
+            <div class="pv-card-title">Recent Activity</div>
+            <div class="pv-table-wrap">
+              <table class="pv-table">
+                <thead><tr><th>Task</th><th>Assignee</th><th>Due Date</th><th>Priority</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td style="font-weight:500">Launch campaign optimization</td><td>Riya K.</td><td>May 15</td><td><span class="pv-badge" style="background:#FEF3C7;color:#D97706">High</span></td><td><span class="pv-badge" style="background:#DCFCE7;color:#16A34A">Done</span></td></tr>
+                  <tr><td style="font-weight:500">Redesign landing page</td><td>Aryan S.</td><td>May 18</td><td><span class="pv-badge" style="background:#FEE2E2;color:#DC2626">Critical</span></td><td><span class="pv-badge" style="background:#FFF3E8;color:#F97316">Active</span></td></tr>
+                  <tr><td style="font-weight:500">Content marketing strategy</td><td>Neha M.</td><td>May 22</td><td><span class="pv-badge" style="background:#DCFCE7;color:#16A34A">Normal</span></td><td><span class="pv-badge" style="background:#F5F5F5;color:#666">Backlog</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7L12 2z"/></svg>
+      </div>
+      <span class="nav-logo-name">OneAtlas</span>
+    </a>
+
+    <div class="nav-links">
+      <!-- Product -->
+      <div class="nav-item" id="ni-product">
+        <button class="nav-link" onclick="toggleNav('product')">Product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown dd-product" id="dd-product">
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div><div class="dd-item-title">OneAtlas Platform</div><div class="dd-item-desc">Deploy apps with a backend built for AI agents</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+            <div><div class="dd-item-title">Integrations</div><div class="dd-item-desc">Discover integrations that plug right into your app.</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div><div class="dd-item-title">Features</div><div class="dd-item-desc">Explore everything our platform has to offer.</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+            <div><div class="dd-item-title">Superagents</div><div class="dd-item-desc">AI agents that connect to your tools, run 24/7, and are ready in minutes</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <div><div class="dd-item-title">Roadmap</div><div class="dd-item-desc">Get a preview of what's coming next.</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="dd-item-title">Changelog</div><div class="dd-item-desc">See what's new and track our latest updates.</div></div>
+          </a>
+          <a href="#" class="dd-item" style="grid-column:1/-1">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7M17 14v7"/></svg></div>
+            <div><div class="dd-item-title">Templates Marketplace</div><div class="dd-item-desc">Explore and customize ready-made apps from the community.</div></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Use Cases -->
+      <div class="nav-item" id="ni-usecases">
+        <button class="nav-link" onclick="toggleNav('usecases')">Use Cases <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown dd-usecases" id="dd-usecases">
+          <div class="dd-uc-cols">
+            <div>
+              <div class="dd-uc-col-head">Category</div>
+              <a href="#" class="dd-uc-link">Productivity</a>
+              <a href="#" class="dd-uc-link">Education</a>
+              <a href="#" class="dd-uc-link">Entertainment</a>
+              <a href="#" class="dd-uc-link">Health &amp; Wellness</a>
+              <a href="#" class="dd-uc-link">E-commerce &amp; Retail</a>
+              <a href="#" class="dd-uc-link">Finance</a>
+            </div>
+            <div>
+              <div class="dd-uc-col-head">Roles</div>
+              <a href="#" class="dd-uc-link">Product Management</a>
+              <a href="#" class="dd-uc-link">Operations</a>
+              <a href="#" class="dd-uc-link">Marketing &amp; Sales Automation</a>
+              <a href="#" class="dd-uc-link">HR &amp; Recruitment</a>
+              <a href="#" class="dd-uc-link">Dev Productivity</a>
+              <a href="#" class="dd-uc-link">Business Intelligence &amp; Analytics</a>
+            </div>
+          </div>
+          <div class="dd-uc-footer">
+            <a href="#" class="dd-uc-see-all">See all categories <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resources -->
+      <div class="nav-item" id="ni-resources">
+        <button class="nav-link" onclick="toggleNav('resources')">Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="dropdown dd-resources" id="dd-resources">
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            <div><div class="dd-item-title">OneAtlas Education</div><div class="dd-item-desc">Partner with OneAtlas to help students create and innovate.</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div><div class="dd-item-title">Docs &amp; FAQs</div><div class="dd-item-desc">Get answers and find step-by-step guides.</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div><div class="dd-item-title">Blog</div><div class="dd-item-desc">Explore insights and best practices for every step of your build.</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div><div class="dd-item-title">Discord Community</div><div class="dd-item-desc">Where builders connect, ask questions, and trade ideas.</div></div>
+          </a>
+          <a href="#" class="dd-item">
+            <div class="dd-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div><div class="dd-item-title">Hire a Partner</div><div class="dd-item-desc">Find expert partners to power your OneAtlas build.</div></div>
+          </a>
+        </div>
+      </div>
+
+      <a href="#" class="nav-link-plain">Pricing</a>
+      <a href="#" class="nav-link-plain">Enterprise</a>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-globe" title="Language">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </button>
+      <button class="btn-start">Start Building</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Templates Marketplace</h1>
+    <p class="hero-sub">Explore practical, ready-to-use apps from our community of builders and make them your own.</p>
+    <div class="hero-search-wrap">
+      <span class="hero-search-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input class="hero-search" placeholder="Search app"/>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="main">
+
+  <!-- BROWSE BY CATEGORY -->
+  <div class="cat-section">
+    <div class="sec-header">
+      <span class="sec-title">Browse by category</span>
+    </div>
+    <div class="cat-grid" id="cat-grid">
+      <!-- Row 1 — always visible -->
+      <div class="cat-card">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="cat-name">Productivity</div><div class="cat-count">55 Apps</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <div class="cat-name">Educational</div><div class="cat-count">43 Apps</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div class="cat-name">Financial</div><div class="cat-count">37 Apps</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+        <div class="cat-name">Entertainment</div><div class="cat-count">35 Apps</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="cat-name">Health and Wellness</div><div class="cat-count">38 Apps</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div class="cat-name">Business Intelligence &amp; Analytics</div><div class="cat-count">20 Apps</div>
+      </div>
+      <!-- Row 2 — hidden until Show more -->
+      <div class="cat-card extra-cats">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div class="cat-name">Creative Tools</div><div class="cat-count">16 Apps</div>
+      </div>
+      <div class="cat-card extra-cats">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+        <div class="cat-name">Content Generation and Editing</div><div class="cat-count">14 Apps</div>
+      </div>
+      <div class="cat-card extra-cats">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+        <div class="cat-name">Social Networking</div><div class="cat-count">14 Apps</div>
+      </div>
+      <div class="cat-card extra-cats">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="cat-name">Marketing &amp; Sales Automation</div><div class="cat-count">18 Apps</div>
+      </div>
+      <div class="cat-card extra-cats">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <div class="cat-name">E-commerce &amp; Retail</div><div class="cat-count">14 Apps</div>
+      </div>
+      <div class="cat-card extra-cats">
+        <div class="cat-icon"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+        <div class="cat-name">Content Analysis &amp; Extraction</div><div class="cat-count">11 Apps</div>
+      </div>
+    </div>
+    <button class="show-more" id="show-more-btn" onclick="toggleCats()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Show more
+    </button>
+  </div>
+
+  <!-- ═══════ PRODUCTIVITY ═══════ -->
+  <div class="tpl-section">
+    <div class="sec-header">
+      <span class="sec-title">Productivity</span>
+      <a href="#" class="view-all">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="tpl-grid">
+
+      <!-- Card 1: Task Management -->
+      <div class="tpl-card" onclick="openWorkspace('Task management flow','Base44 App · 10,611 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#0f1117"/>
+              <rect width="600" height="38" fill="#161b25"/>
+              <text x="16" y="24" font-family="Inter,system-ui" font-size="11" font-weight="700" fill="#fff">TaskFlow</text>
+              <rect x="78" y="9" width="62" height="20" rx="5" fill="#F97316"/>
+              <text x="109" y="23" font-family="Inter,system-ui" font-size="8" fill="#fff" text-anchor="middle">Dashboard</text>
+              <rect x="146" y="9" width="50" height="20" rx="5" fill="rgba(255,255,255,0.07)"/>
+              <text x="171" y="23" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.5)" text-anchor="middle">Tasks</text>
+              <rect x="202" y="9" width="52" height="20" rx="5" fill="rgba(255,255,255,0.07)"/>
+              <text x="228" y="23" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.5)" text-anchor="middle">Reports</text>
+              <rect x="0" y="38" width="46" height="358" fill="rgba(255,255,255,0.03)"/>
+              <rect x="11" y="54" width="24" height="24" rx="6" fill="#F97316"/>
+              <rect x="11" y="86" width="24" height="24" rx="6" fill="rgba(255,255,255,0.08)"/>
+              <rect x="11" y="118" width="24" height="24" rx="6" fill="rgba(255,255,255,0.08)"/>
+              <rect x="11" y="150" width="24" height="24" rx="6" fill="rgba(255,255,255,0.08)"/>
+              <text x="57" y="60" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#fff">Marketing Dashboard</text>
+              <text x="57" y="74" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.35)">Welcome back — track your team's performance</text>
+              <rect x="57" y="85" width="114" height="50" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="67" y="100" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)">Transactions</text>
+              <text x="67" y="118" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff">8</text>
+              <text x="67" y="130" font-family="Inter,system-ui" font-size="6.5" fill="#84CC16">▲ 2 this week</text>
+              <rect x="179" y="85" width="114" height="50" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="189" y="100" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)">Active Tasks</text>
+              <text x="189" y="118" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff">4</text>
+              <text x="189" y="130" font-family="Inter,system-ui" font-size="6.5" fill="#84CC16">▲ 1 today</text>
+              <rect x="301" y="85" width="114" height="50" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="311" y="100" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)">Avg Workload</text>
+              <text x="311" y="118" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff">58%</text>
+              <text x="311" y="130" font-family="Inter,system-ui" font-size="6.5" fill="#EF4444">▼ 2%</text>
+              <rect x="423" y="85" width="114" height="50" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="433" y="100" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)">High Priority</text>
+              <text x="433" y="118" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff">6</text>
+              <text x="433" y="130" font-family="Inter,system-ui" font-size="6.5" fill="#84CC16">▲ 3 today</text>
+              <rect x="57" y="147" width="278" height="232" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <text x="69" y="164" font-family="Inter,system-ui" font-size="8.5" font-weight="600" fill="rgba(255,255,255,0.7)">Recent Activity</text>
+              <rect x="69" y="173" width="8" height="8" rx="2" fill="#F97316"/>
+              <rect x="84" y="174" width="120" height="6" rx="2" fill="rgba(255,255,255,0.15)"/>
+              <rect x="210" y="174" width="40" height="6" rx="2" fill="rgba(132,204,22,0.4)"/>
+              <rect x="69" y="189" width="8" height="8" rx="2" fill="#84CC16"/>
+              <rect x="84" y="190" width="100" height="6" rx="2" fill="rgba(255,255,255,0.12)"/>
+              <rect x="190" y="190" width="55" height="6" rx="2" fill="rgba(253,186,116,0.4)"/>
+              <rect x="69" y="205" width="8" height="8" rx="2" fill="#FDBA74"/>
+              <rect x="84" y="206" width="140" height="6" rx="2" fill="rgba(255,255,255,0.12)"/>
+              <rect x="230" y="206" width="36" height="6" rx="2" fill="rgba(239,68,68,0.4)"/>
+              <rect x="69" y="221" width="8" height="8" rx="2" fill="#F97316"/>
+              <rect x="84" y="222" width="110" height="6" rx="2" fill="rgba(255,255,255,0.1)"/>
+              <rect x="200" y="222" width="48" height="6" rx="2" fill="rgba(132,204,22,0.4)"/>
+              <rect x="69" y="237" width="8" height="8" rx="2" fill="#84CC16"/>
+              <rect x="84" y="238" width="130" height="6" rx="2" fill="rgba(255,255,255,0.1)"/>
+              <rect x="220" y="238" width="42" height="6" rx="2" fill="rgba(253,186,116,0.4)"/>
+              <rect x="69" y="253" width="8" height="8" rx="2" fill="#FDBA74"/>
+              <rect x="84" y="254" width="90" height="6" rx="2" fill="rgba(255,255,255,0.08)"/>
+              <rect x="180" y="254" width="60" height="6" rx="2" fill="rgba(239,68,68,0.3)"/>
+              <text x="69" y="278" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="rgba(255,255,255,0.4)">Task Priority Overview</text>
+              <rect x="69" y="288" width="230" height="5" rx="2" fill="rgba(249,115,22,0.7)"/>
+              <rect x="69" y="299" width="160" height="5" rx="2" fill="rgba(132,204,22,0.6)"/>
+              <rect x="69" y="310" width="100" height="5" rx="2" fill="rgba(253,186,116,0.5)"/>
+              <rect x="69" y="321" width="200" height="5" rx="2" fill="rgba(249,115,22,0.4)"/>
+              <rect x="69" y="332" width="140" height="5" rx="2" fill="rgba(132,204,22,0.3)"/>
+              <rect x="347" y="147" width="190" height="232" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <text x="359" y="164" font-family="Inter,system-ui" font-size="8.5" font-weight="600" fill="rgba(255,255,255,0.7)">Task Status Distribution</text>
+              <circle cx="443" cy="250" r="52" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="20"/>
+              <circle cx="443" cy="250" r="52" fill="none" stroke="#F97316" stroke-width="20" stroke-dasharray="163 163" stroke-dashoffset="-40" transform="rotate(-90 443 250)"/>
+              <circle cx="443" cy="250" r="52" fill="none" stroke="#84CC16" stroke-width="20" stroke-dasharray="82 244" stroke-dashoffset="-203" transform="rotate(-90 443 250)"/>
+              <circle cx="443" cy="250" r="52" fill="none" stroke="#FDBA74" stroke-width="20" stroke-dasharray="40 285" stroke-dashoffset="-285" transform="rotate(-90 443 250)"/>
+              <text x="443" y="246" font-family="Inter,system-ui" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">Task</text>
+              <text x="443" y="258" font-family="Inter,system-ui" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">Stats</text>
+              <rect x="359" y="305" width="8" height="8" rx="2" fill="#F97316"/>
+              <text x="371" y="313" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.5)">In Progress · 50%</text>
+              <rect x="359" y="320" width="8" height="8" rx="2" fill="#84CC16"/>
+              <text x="371" y="328" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.5)">Completed · 30%</text>
+              <rect x="359" y="335" width="8" height="8" rx="2" fill="#FDBA74"/>
+              <text x="371" y="343" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.5)">Pending · 20%</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">Task management flow</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">Base44 App <span class="tpl-meta-dot">•</span> 10611 Clones</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Tuesday.com -->
+      <div class="tpl-card" onclick="openWorkspace('Tuesday.com','Base44 App · 6,421 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#f8f9fa"/>
+              <rect width="600" height="42" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+              <circle cx="20" cy="21" r="7" fill="#F97316"/>
+              <rect x="35" y="13" width="58" height="16" rx="3" fill="#f3f4f6"/>
+              <rect x="100" y="13" width="72" height="16" rx="3" fill="#f3f4f6"/>
+              <rect x="179" y="13" width="48" height="16" rx="3" fill="#f3f4f6"/>
+              <rect x="435" y="10" width="148" height="22" rx="5" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1"/>
+              <text x="20" y="68" font-family="Inter,system-ui" font-size="13" font-weight="600" fill="#111">Good afternoon, Rani!</text>
+              <text x="20" y="82" font-family="Inter,system-ui" font-size="8.5" fill="#888">Ready to make today productive? You have 76 tasks waiting.</text>
+              <rect x="20" y="93" width="88" height="20" rx="5" fill="#F97316"/>
+              <text x="64" y="107" font-family="Inter,system-ui" font-size="8" fill="#fff" text-anchor="middle">View all tasks</text>
+              <rect x="115" y="93" width="80" height="20" rx="5" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1"/>
+              <text x="155" y="107" font-family="Inter,system-ui" font-size="8" fill="#555" text-anchor="middle">+ new analytics</text>
+              <rect x="20" y="124" width="124" height="58" rx="6" fill="#4f46e5"/>
+              <text x="33" y="142" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="rgba(255,255,255,0.8)">In-progress tasks</text>
+              <text x="33" y="162" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#fff">3</text>
+              <text x="33" y="174" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.6)">completed</text>
+              <rect x="151" y="124" width="124" height="58" rx="6" fill="#84CC16"/>
+              <text x="164" y="142" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="rgba(255,255,255,0.9)">Customer calls</text>
+              <text x="164" y="162" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#fff">4</text>
+              <text x="164" y="174" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.7)">done: 2</text>
+              <rect x="282" y="124" width="124" height="58" rx="6" fill="#F97316"/>
+              <text x="295" y="142" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="rgba(255,255,255,0.9)">Sales demos</text>
+              <text x="295" y="162" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#fff">15</text>
+              <text x="295" y="174" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.7)">open</text>
+              <rect x="413" y="124" width="154" height="58" rx="6" fill="#a855f7"/>
+              <text x="426" y="142" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="rgba(255,255,255,0.9)">Customer success</text>
+              <text x="426" y="162" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#fff">12%</text>
+              <text x="426" y="174" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.7)">growth rate</text>
+              <text x="20" y="208" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#111">Recent Boards</text>
+              <text x="196" y="208" font-family="Inter,system-ui" font-size="8" fill="#F97316">View all</text>
+              <rect x="20" y="215" width="266" height="34" rx="5" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+              <rect x="30" y="223" width="16" height="16" rx="3" fill="#4f46e5"/>
+              <text x="52" y="234" font-family="Inter,system-ui" font-size="8.5" font-weight="500" fill="#111">Website Redesign Project</text>
+              <text x="52" y="244" font-family="Inter,system-ui" font-size="7.5" fill="#999">Updated Jan 25, 2024</text>
+              <rect x="214" y="219" width="50" height="12" rx="4" fill="#dcfce7"/>
+              <text x="239" y="228" font-family="Inter,system-ui" font-size="6.5" fill="#16a34a" text-anchor="middle">shared</text>
+              <rect x="20" y="255" width="266" height="34" rx="5" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+              <rect x="30" y="263" width="16" height="16" rx="3" fill="#F97316"/>
+              <text x="52" y="274" font-family="Inter,system-ui" font-size="8.5" font-weight="500" fill="#111">Product Development Sprint</text>
+              <text x="52" y="284" font-family="Inter,system-ui" font-size="7.5" fill="#999">Updated Feb 2, 2024</text>
+              <rect x="214" y="259" width="50" height="12" rx="4" fill="#fef3c7"/>
+              <text x="239" y="268" font-family="Inter,system-ui" font-size="6.5" fill="#d97706" text-anchor="middle">in review</text>
+              <rect x="20" y="295" width="266" height="34" rx="5" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+              <rect x="30" y="303" width="16" height="16" rx="3" fill="#84CC16"/>
+              <text x="52" y="314" font-family="Inter,system-ui" font-size="8.5" font-weight="500" fill="#111">Marketing Campaign Q1</text>
+              <text x="52" y="324" font-family="Inter,system-ui" font-size="7.5" fill="#999">Updated Dec 9, 2024</text>
+              <text x="298" y="208" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#111">Quick Actions</text>
+              <rect x="298" y="215" width="268" height="28" rx="5" fill="#4f46e5"/>
+              <text x="432" y="233" font-family="Inter,system-ui" font-size="8.5" font-weight="600" fill="#fff" text-anchor="middle">Create Board</text>
+              <rect x="298" y="249" width="268" height="28" rx="5" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1"/>
+              <text x="432" y="267" font-family="Inter,system-ui" font-size="8.5" fill="#333" text-anchor="middle">Invite Team</text>
+              <rect x="298" y="283" width="268" height="28" rx="5" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1"/>
+              <text x="432" y="301" font-family="Inter,system-ui" font-size="8.5" fill="#333" text-anchor="middle">Calendar</text>
+              <rect x="298" y="317" width="268" height="28" rx="5" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1"/>
+              <text x="432" y="335" font-family="Inter,system-ui" font-size="8.5" fill="#333" text-anchor="middle">Analytics</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">Tuesday.com</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">Base44 App <span class="tpl-meta-dot">•</span> 6421 Clones</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Dark glassmorphic -->
+      <div class="tpl-card" onclick="openWorkspace('Dark glassmorphic interface','anjum khan · 3,174 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <defs>
+                <radialGradient id="dbg1" cx="60%" cy="20%"><stop offset="0%" stop-color="#1a0a2e"/><stop offset="100%" stop-color="#070714"/></radialGradient>
+                <radialGradient id="dglow" cx="50%" cy="50%"><stop offset="0%" stop-color="#F97316" stop-opacity="0.4"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="600" height="396" fill="url(#dbg1)"/>
+              <ellipse cx="420" cy="80" rx="200" ry="120" fill="url(#dglow)" opacity="0.5"/>
+              <text x="300" y="28" font-family="Inter,system-ui" font-size="9.5" fill="rgba(255,255,255,0.4)" text-anchor="middle">Target Studios</text>
+              <rect x="0" y="0" width="42" height="396" fill="rgba(0,0,0,0.3)"/>
+              <circle cx="21" cy="28" r="9" fill="rgba(249,115,22,0.5)"/>
+              <rect x="9" y="52" width="24" height="24" rx="5" fill="rgba(255,255,255,0.06)"/>
+              <rect x="9" y="84" width="24" height="24" rx="5" fill="rgba(255,255,255,0.06)"/>
+              <rect x="9" y="116" width="24" height="24" rx="5" fill="rgba(249,115,22,0.25)"/>
+              <rect x="9" y="148" width="24" height="24" rx="5" fill="rgba(255,255,255,0.06)"/>
+              <text x="58" y="56" font-family="Inter,system-ui" font-size="9" fill="rgba(255,255,255,0.35)">Target Studios</text>
+              <rect x="58" y="65" width="116" height="64" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="70" y="84" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#fff">4</text>
+              <text x="70" y="96" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)">Target Studios</text>
+              <text x="70" y="120" font-family="Inter,system-ui" font-size="6.5" fill="rgba(255,255,255,0.25)">Actively selecte</text>
+              <rect x="182" y="65" width="116" height="64" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="194" y="84" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#fff">5</text>
+              <text x="194" y="96" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)">Cities</text>
+              <rect x="306" y="65" width="116" height="64" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="318" y="84" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff">300+</text>
+              <text x="318" y="96" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)">Total Team</text>
+              <rect x="430" y="65" width="116" height="64" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="442" y="84" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff">50+</text>
+              <text x="442" y="96" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)">Years Completed</text>
+              <rect x="58" y="145" width="278" height="220" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <rect x="58" y="145" width="135" height="108" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <text x="75" y="165" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.4)">PENTAGRAM</text>
+              <rect x="75" y="175" width="100" height="60" rx="5" fill="rgba(249,115,22,0.08)"/>
+              <text x="75" y="255" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.3)">Global · 1</text>
+              <rect x="201" y="145" width="135" height="108" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <text x="218" y="165" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.4)">RETHINK</text>
+              <rect x="218" y="175" width="100" height="60" rx="5" fill="rgba(132,204,22,0.08)"/>
+              <text x="218" y="255" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.3)">Vancouver · 2</text>
+              <rect x="344" y="145" width="202" height="220" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <circle cx="415" cy="200" r="48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
+              <circle cx="415" cy="200" r="35" fill="none" stroke="rgba(249,115,22,0.3)" stroke-width="1.5"/>
+              <circle cx="415" cy="200" r="20" fill="rgba(249,115,22,0.15)"/>
+              <text x="415" y="204" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#F97316" text-anchor="middle">LIVE</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">Dark glassmorphic interface</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">anjum khan <span class="tpl-meta-dot">•</span> 3174 Clones</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════ EDUCATIONAL ═══════ -->
+  <div class="tpl-section">
+    <div class="sec-header">
+      <span class="sec-title">Educational</span>
+      <a href="#" class="view-all">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="tpl-grid">
+
+      <!-- CodeMaster -->
+      <div class="tpl-card" onclick="openWorkspace('CodeMaster','abdullah · 2,314 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#fff"/>
+              <text x="300" y="38" font-family="Inter,system-ui" font-size="20" font-weight="800" fill="#111" text-anchor="middle">Master Programming</text>
+              <text x="300" y="58" font-family="Inter,system-ui" font-size="14" font-weight="700" fill="#4f46e5" text-anchor="middle">One Language at a Time</text>
+              <text x="300" y="76" font-family="Inter,system-ui" font-size="8.5" fill="#888" text-anchor="middle">Learn Python, Java, and C with interactive lessons, hands-on practice.</text>
+              <rect x="40" y="90" width="124" height="36" rx="6" fill="#84CC16"/>
+              <text x="68" y="104" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#3F6212">Have Learned</text>
+              <text x="68" y="118" font-family="Inter,system-ui" font-size="12" font-weight="700" fill="#3F6212">1</text>
+              <rect x="172" y="90" width="124" height="36" rx="6" fill="#FEF3C7"/>
+              <text x="200" y="104" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#D97706">Lesson Overview</text>
+              <text x="200" y="118" font-family="Inter,system-ui" font-size="12" font-weight="700" fill="#D97706">3</text>
+              <rect x="304" y="90" width="124" height="36" rx="6" fill="#FEE2E2"/>
+              <text x="327" y="104" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#DC2626">Current Status</text>
+              <text x="327" y="118" font-family="Inter,system-ui" font-size="8" font-weight="700" fill="#DC2626">0 days</text>
+              <rect x="436" y="90" width="124" height="36" rx="6" fill="#F0F9FF"/>
+              <text x="464" y="104" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#0284C7">Projects Set</text>
+              <text x="464" y="118" font-family="Inter,system-ui" font-size="12" font-weight="700" fill="#0284C7">0</text>
+              <text x="40" y="154" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#111">Choose Your Path</text>
+              <rect x="40" y="164" width="172" height="90" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+              <text x="56" y="182" font-family="Inter,system-ui" font-size="10" font-weight="700" fill="#4f46e5">Python Programming</text>
+              <text x="56" y="195" font-family="Inter,system-ui" font-size="7.5" fill="#6366f1">Beginner level</text>
+              <rect x="56" y="202" width="130" height="4" rx="2" fill="#C7D2FE"/>
+              <rect x="56" y="202" width="40" height="4" rx="2" fill="#4f46e5"/>
+              <text x="56" y="220" font-family="Inter,system-ui" font-size="7" fill="#888">4 modules · 10h</text>
+              <text x="56" y="232" font-family="Inter,system-ui" font-size="7" fill="#888">Start →</text>
+              <rect x="220" y="164" width="172" height="90" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+              <text x="236" y="182" font-family="Inter,system-ui" font-size="10" font-weight="700" fill="#F97316">Java Development</text>
+              <text x="236" y="195" font-family="Inter,system-ui" font-size="7.5" fill="#EA580C">Intermediate level</text>
+              <rect x="236" y="202" width="130" height="4" rx="2" fill="#FED7AA"/>
+              <rect x="236" y="202" width="65" height="4" rx="2" fill="#F97316"/>
+              <text x="236" y="220" font-family="Inter,system-ui" font-size="7" fill="#888">4 modules · 12h</text>
+              <rect x="400" y="164" width="160" height="90" rx="8" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1"/>
+              <text x="416" y="182" font-family="Inter,system-ui" font-size="10" font-weight="700" fill="#15803D">C Programming</text>
+              <text x="416" y="195" font-family="Inter,system-ui" font-size="7.5" fill="#16a34a">Advanced level</text>
+              <rect x="416" y="202" width="128" height="4" rx="2" fill="#A7F3D0"/>
+              <rect x="416" y="202" width="90" height="4" rx="2" fill="#16a34a"/>
+              <text x="416" y="220" font-family="Inter,system-ui" font-size="7" fill="#888">4 modules · 12h</text>
+              <text x="40" y="274" font-family="Inter,system-ui" font-size="8" fill="#888">4 modules</text>
+              <text x="180" y="274" font-family="Inter,system-ui" font-size="8" fill="#888">⏱ 10h</text>
+              <text x="236" y="274" font-family="Inter,system-ui" font-size="8" fill="#888">4 modules</text>
+              <text x="376" y="274" font-family="Inter,system-ui" font-size="8" fill="#888">⏱ 12h</text>
+              <text x="416" y="274" font-family="Inter,system-ui" font-size="8" fill="#888">4 modules</text>
+              <text x="516" y="274" font-family="Inter,system-ui" font-size="8" fill="#888">⏱ 12h</text>
+              <rect x="40" y="288" width="520" height="88" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="56" y="308" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#111">Quick Practice</text>
+              <rect x="56" y="318" width="488" height="44" rx="6" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="70" y="338" font-family="Inter,system-ui" font-size="8.5" fill="#888">Enter your code here...</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">CodeMaster</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">abdullah <span class="tpl-meta-dot">•</span> 2314 Clones</div>
+        </div>
+      </div>
+
+      <!-- MathQuest -->
+      <div class="tpl-card" onclick="openWorkspace('MathQuest','customcreatorsera · 333 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#7C3AED"/>
+              <rect width="600" height="40" fill="rgba(0,0,0,0.2)"/>
+              <text x="20" y="25" font-family="Inter,system-ui" font-size="10" fill="rgba(255,255,255,0.7)">nQuest</text>
+              <text x="500" y="25" font-family="Inter,system-ui" font-size="8.5" fill="rgba(255,255,255,0.5)">Home · Play · Rewards</text>
+              <text x="300" y="76" font-family="Inter,system-ui" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">Welcome to MathQuest!</text>
+              <text x="300" y="94" font-family="Inter,system-ui" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">Choose your adventure and start practicing math!</text>
+              <rect x="56" y="110" width="108" height="60" rx="8" fill="rgba(255,255,255,0.12)"/>
+              <text x="110" y="136" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+              <text x="110" y="152" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.6)" text-anchor="middle">Quizzes</text>
+              <rect x="172" y="110" width="108" height="60" rx="8" fill="rgba(255,255,255,0.12)"/>
+              <text x="226" y="136" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+              <text x="226" y="152" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.6)" text-anchor="middle">Completed</text>
+              <rect x="288" y="110" width="108" height="60" rx="8" fill="rgba(255,255,255,0.12)"/>
+              <text x="342" y="136" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">84%</text>
+              <text x="342" y="152" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.6)" text-anchor="middle">Accuracy</text>
+              <rect x="404" y="110" width="108" height="60" rx="8" fill="rgba(255,255,255,0.12)"/>
+              <text x="458" y="136" font-family="Inter,system-ui" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+              <text x="458" y="152" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.6)" text-anchor="middle">Streak</text>
+              <rect x="40" y="188" width="520" height="52" rx="10" fill="#F97316"/>
+              <text x="300" y="218" font-family="Inter,system-ui" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">Choose Your Level! 🎮</text>
+              <rect x="40" y="252" width="120" height="120" rx="10" fill="rgba(255,255,255,0.15)"/>
+              <text x="100" y="286" font-family="Inter,system-ui" font-size="22" text-anchor="middle">🌱</text>
+              <text x="100" y="304" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">Elementary</text>
+              <text x="100" y="318" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.6)" text-anchor="middle">Zero arithmetic, simple</text>
+              <text x="100" y="328" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.6)" text-anchor="middle">&amp; fractions</text>
+              <rect x="168" y="252" width="120" height="120" rx="10" fill="rgba(255,255,255,0.15)"/>
+              <text x="228" y="286" font-family="Inter,system-ui" font-size="22" text-anchor="middle">📐</text>
+              <text x="228" y="304" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">Middle School</text>
+              <text x="228" y="318" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.6)" text-anchor="middle">Pre-algebra, basic geometry</text>
+              <rect x="296" y="252" width="120" height="120" rx="10" fill="rgba(255,255,255,0.15)"/>
+              <text x="356" y="286" font-family="Inter,system-ui" font-size="22" text-anchor="middle">📊</text>
+              <text x="356" y="304" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">High School</text>
+              <text x="356" y="318" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.6)" text-anchor="middle">Algebra, trig, calculus</text>
+              <rect x="424" y="252" width="120" height="120" rx="10" fill="rgba(255,255,255,0.15)"/>
+              <text x="484" y="286" font-family="Inter,system-ui" font-size="22" text-anchor="middle">🎓</text>
+              <text x="484" y="304" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">College</text>
+              <text x="484" y="318" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.6)" text-anchor="middle">Advanced calculus, stats</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">MathQuest</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">customcreatorsera <span class="tpl-meta-dot">•</span> 333 Clones</div>
+        </div>
+      </div>
+
+      <!-- EduPro AI -->
+      <div class="tpl-card" onclick="openWorkspace('EduPro AI','MOHAMMED FAIZAL · 741 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#fff"/>
+              <rect width="160" height="396" fill="#F9FAFB" stroke-right="1"/>
+              <rect x="159" y="0" width="1" height="396" fill="#E5E7EB"/>
+              <text x="20" y="26" font-family="Inter,system-ui" font-size="9" font-weight="700" fill="#F97316">Professional Education</text>
+              <text x="20" y="52" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#888">MAIN</text>
+              <rect x="12" y="58" width="136" height="26" rx="5" fill="#FFF3E8"/>
+              <text x="24" y="75" font-family="Inter,system-ui" font-size="8.5" font-weight="600" fill="#F97316">Dashboard</text>
+              <text x="24" y="100" font-family="Inter,system-ui" font-size="8.5" fill="#555">AI Chatbot</text>
+              <text x="20" y="122" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#888">LEARNING</text>
+              <text x="24" y="140" font-family="Inter,system-ui" font-size="8.5" fill="#555">Courses</text>
+              <text x="24" y="158" font-family="Inter,system-ui" font-size="8.5" fill="#555">Notes Generator</text>
+              <text x="20" y="180" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#888">CAREER PREP</text>
+              <text x="24" y="198" font-family="Inter,system-ui" font-size="8.5" fill="#555">Resume Builder</text>
+              <text x="24" y="216" font-family="Inter,system-ui" font-size="8.5" fill="#555">Mock Interview</text>
+              <text x="20" y="238" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#888">ASSESSMENTS</text>
+              <text x="24" y="256" font-family="Inter,system-ui" font-size="8.5" fill="#555">Aptitude Tests</text>
+              <rect x="176" y="14" width="408" height="96" rx="10" fill="#3B82F6"/>
+              <text x="196" y="40" font-family="Inter,system-ui" font-size="15" font-weight="700" fill="#fff">Good Afternoon,</text>
+              <text x="196" y="58" font-family="Inter,system-ui" font-size="15" font-weight="700" fill="#fff">MOHAMMED! 👋</text>
+              <text x="196" y="78" font-family="Inter,system-ui" font-size="8.5" fill="rgba(255,255,255,0.75)">Welcome to your personalized learning journey. Ready to</text>
+              <text x="196" y="90" font-family="Inter,system-ui" font-size="8.5" fill="rgba(255,255,255,0.75)">unlock your potential and achieve your dreams?</text>
+              <rect x="480" y="22" width="88" height="26" rx="6" fill="rgba(255,255,255,0.2)"/>
+              <text x="524" y="39" font-family="Inter,system-ui" font-size="8" fill="#fff" text-anchor="middle">Your Success</text>
+              <text x="524" y="49" font-family="Inter,system-ui" font-size="8" fill="#fff" text-anchor="middle">Journey</text>
+              <text x="196" y="130" font-family="Inter,system-ui" font-size="8" fill="#888">📍 Chennai, Tamil Nadu, India</text>
+              <rect x="176" y="146" width="194" height="52" rx="8" fill="#FFF3E8" stroke="#FED7AA" stroke-width="1"/>
+              <text x="192" y="162" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#F97316">Daily Inspiration</text>
+              <text x="192" y="176" font-family="Inter,system-ui" font-size="7.5" fill="#555">"The only way to do great work is to love</text>
+              <text x="192" y="188" font-family="Inter,system-ui" font-size="7.5" fill="#555">what you do." - Steve Jobs</text>
+              <rect x="176" y="210" width="94" height="48" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="192" y="226" font-family="Inter,system-ui" font-size="7.5" fill="#888">Courses Enrolled</text>
+              <text x="192" y="244" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#111">1</text>
+              <rect x="278" y="210" width="94" height="48" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="294" y="226" font-family="Inter,system-ui" font-size="7.5" fill="#888">Hours Studied</text>
+              <text x="294" y="244" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#111">1</text>
+              <rect x="376" y="146" width="208" height="112" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="392" y="164" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#111">MOHAMMED FAIZAL M...</text>
+              <rect x="392" y="172" width="80" height="4" rx="2" fill="#F97316"/>
+              <rect x="392" y="180" width="120" height="4" rx="2" fill="#E5E7EB"/>
+              <rect x="392" y="188" width="100" height="4" rx="2" fill="#E5E7EB"/>
+              <rect x="392" y="196" width="60" height="4" rx="2" fill="#84CC16"/>
+              <text x="392" y="216" font-family="Inter,system-ui" font-size="7" fill="#888">Assessments Taken</text>
+              <text x="480" y="216" font-family="Inter,system-ui" font-size="7" fill="#888">Skills Developed</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">EduPro AI</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">MOHAMMED FAIZAL <span class="tpl-meta-dot">•</span> 741 Clones</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════ HEALTH AND WELLNESS ═══════ -->
+  <div class="tpl-section">
+    <div class="sec-header">
+      <span class="sec-title">Health and Wellness</span>
+      <a href="#" class="view-all">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="tpl-grid">
+
+      <!-- VitalScan Pro -->
+      <div class="tpl-card" onclick="openWorkspace('VitalScan Pro','Alaina Lewis · 199 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#fff"/>
+              <rect width="600" height="44" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="20" y="27" font-family="Inter,system-ui" font-size="11" font-weight="700" fill="#059669">VitalScan</text>
+              <text x="100" y="27" font-family="Inter,system-ui" font-size="8.5" fill="#888">Total Dashboard</text>
+              <text x="290" y="27" font-family="Inter,system-ui" font-size="8" fill="#555">Patient monitoring and device management</text>
+              <rect x="20" y="60" width="126" height="56" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <rect x="36" y="73" width="26" height="26" rx="6" fill="#F0FDF4"/>
+              <text x="49" y="90" font-family="Inter,system-ui" font-size="15" text-anchor="middle">👥</text>
+              <text x="74" y="82" font-family="Inter,system-ui" font-size="7.5" fill="#888">Patients</text>
+              <text x="36" y="105" font-family="Inter,system-ui" font-size="7" fill="#888">Recent</text>
+              <rect x="154" y="60" width="126" height="56" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="170" y="80" font-family="Inter,system-ui" font-size="7.5" fill="#888">Total Readings</text>
+              <text x="170" y="100" font-family="Inter,system-ui" font-size="22" font-weight="700" fill="#111">5</text>
+              <rect x="288" y="60" width="126" height="56" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="304" y="80" font-family="Inter,system-ui" font-size="7.5" fill="#888">Devices Online</text>
+              <text x="304" y="100" font-family="Inter,system-ui" font-size="22" font-weight="700" fill="#111">4</text>
+              <rect x="422" y="60" width="126" height="56" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="438" y="80" font-family="Inter,system-ui" font-size="7.5" fill="#888">Alerts</text>
+              <text x="438" y="100" font-family="Inter,system-ui" font-size="22" font-weight="700" fill="#111">1</text>
+              <rect x="20" y="130" width="126" height="80" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="36" y="150" font-family="Inter,system-ui" font-size="7.5" fill="#888">Blood Pressure</text>
+              <text x="36" y="168" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#EF4444">132 mmHg</text>
+              <polyline points="36,200 52,180 68,190 84,165 100,175 116,155 132,170" fill="none" stroke="#EF4444" stroke-width="2"/>
+              <text x="36" y="212" font-family="Inter,system-ui" font-size="7" fill="#888">▲ 2h ago</text>
+              <rect x="154" y="130" width="126" height="80" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="170" y="150" font-family="Inter,system-ui" font-size="7.5" fill="#888">Heart Rate</text>
+              <text x="170" y="168" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#F97316">72 BPM</text>
+              <text x="196" y="178" font-family="Inter,system-ui" font-size="14" text-anchor="middle">♥</text>
+              <text x="170" y="200" font-family="Inter,system-ui" font-size="8" font-weight="500" fill="#16a34a">Normal</text>
+              <text x="212" y="200" font-family="Inter,system-ui" font-size="7" fill="#888">— 1h ago</text>
+              <rect x="288" y="130" width="126" height="80" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="304" y="150" font-family="Inter,system-ui" font-size="7.5" fill="#888">Temperature</text>
+              <text x="304" y="168" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#84CC16">98.6 °F</text>
+              <text x="304" y="185" font-family="Inter,system-ui" font-size="15" fill="#F97316">🌡</text>
+              <text x="304" y="200" font-family="Inter,system-ui" font-size="8" font-weight="500" fill="#16a34a">Normal</text>
+              <text x="340" y="200" font-family="Inter,system-ui" font-size="7" fill="#888">→ 30m ago</text>
+              <rect x="422" y="130" width="126" height="80" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="438" y="150" font-family="Inter,system-ui" font-size="7.5" fill="#888">SpO2</text>
+              <text x="438" y="168" font-family="Inter,system-ui" font-size="22" font-weight="700" fill="#3B82F6">98 <tspan font-size="12">%</tspan></text>
+              <text x="438" y="185" font-family="Inter,system-ui" font-size="15">💧</text>
+              <text x="438" y="200" font-family="Inter,system-ui" font-size="8" font-weight="500" fill="#16a34a">Normal</text>
+              <text x="20" y="235" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#111">Patient Records</text>
+              <rect x="20" y="244" width="528" height="30" rx="5" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <circle cx="38" cy="259" r="10" fill="#EEF2FF"/>
+              <text x="38" y="263" font-family="Inter,system-ui" font-size="7.5" text-anchor="middle">PK</text>
+              <text x="56" y="257" font-family="Inter,system-ui" font-size="8.5" font-weight="500" fill="#111">Priya Kumar</text>
+              <text x="56" y="268" font-family="Inter,system-ui" font-size="7" fill="#888">32F · Room 204 · Dr. Sharma</text>
+              <rect x="394" y="248" width="60" height="16" rx="4" fill="#DCFCE7"/>
+              <text x="424" y="259" font-family="Inter,system-ui" font-size="7" fill="#16a34a" text-anchor="middle">Stable</text>
+              <text x="470" y="259" font-family="Inter,system-ui" font-size="7.5" fill="#888">09:30 AM</text>
+              <rect x="20" y="280" width="528" height="30" rx="5" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <circle cx="38" cy="295" r="10" fill="#FFF3E8"/>
+              <text x="38" y="299" font-family="Inter,system-ui" font-size="7.5" text-anchor="middle">RS</text>
+              <text x="56" y="293" font-family="Inter,system-ui" font-size="8.5" font-weight="500" fill="#111">Rahul Sharma</text>
+              <text x="56" y="304" font-family="Inter,system-ui" font-size="7" fill="#888">45M · Room 108 · Dr. Patel</text>
+              <rect x="394" y="284" width="60" height="16" rx="4" fill="#FEF3C7"/>
+              <text x="424" y="295" font-family="Inter,system-ui" font-size="7" fill="#D97706" text-anchor="middle">Monitor</text>
+              <text x="470" y="295" font-family="Inter,system-ui" font-size="7.5" fill="#888">10:00 AM</text>
+              <rect x="20" y="316" width="528" height="30" rx="5" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <circle cx="38" cy="331" r="10" fill="#FDF4FF"/>
+              <text x="38" y="335" font-family="Inter,system-ui" font-size="7.5" text-anchor="middle">AM</text>
+              <text x="56" y="329" font-family="Inter,system-ui" font-size="8.5" font-weight="500" fill="#111">Ananya Mishra</text>
+              <text x="56" y="340" font-family="Inter,system-ui" font-size="7" fill="#888">28F · Room 312 · Dr. Kumar</text>
+              <rect x="394" y="320" width="60" height="16" rx="4" fill="#EEF2FF"/>
+              <text x="424" y="331" font-family="Inter,system-ui" font-size="7" fill="#4338CA" text-anchor="middle">Scheduled</text>
+              <text x="470" y="331" font-family="Inter,system-ui" font-size="7.5" fill="#888">11:15 AM</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">VitalScan Pro</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">Alaina Lewis <span class="tpl-meta-dot">•</span> 199 Clones</div>
+        </div>
+      </div>
+
+      <!-- HealTogether -->
+      <div class="tpl-card" onclick="openWorkspace('HealTogether','Sikha Bibin · 437 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#F0FDF4"/>
+              <rect width="600" height="56" fill="#059669"/>
+              <text x="300" y="24" font-family="Inter,system-ui" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">HealTogether</text>
+              <text x="300" y="42" font-family="Inter,system-ui" font-size="9" fill="rgba(255,255,255,0.75)" text-anchor="middle">Welcome to Your Healing Journey</text>
+              <rect x="40" y="72" width="240" height="100" rx="10" fill="#fff" stroke="#A7F3D0" stroke-width="1"/>
+              <text x="56" y="95" font-family="Inter,system-ui" font-size="11" font-weight="700" fill="#059669">Today's Schedule</text>
+              <rect x="56" y="104" width="208" height="24" rx="5" fill="#F0FDF4" stroke="#D1FAE5" stroke-width="1"/>
+              <text x="70" y="120" font-family="Inter,system-ui" font-size="8.5" fill="#059669">🧘 Morning Meditation — 7:00 AM</text>
+              <rect x="56" y="133" width="208" height="24" rx="5" fill="#FFF3E8" stroke="#FED7AA" stroke-width="1"/>
+              <text x="70" y="149" font-family="Inter,system-ui" font-size="8.5" fill="#F97316">💊 Medication Reminder — 9:00 AM</text>
+              <rect x="56" y="158" width="208" height="24" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+              <text x="70" y="174" font-family="Inter,system-ui" font-size="8.5" fill="#4f46e5">👨‍⚕️ Dr. Consultation — 3:00 PM</text>
+              <rect x="292" y="72" width="268" height="100" rx="10" fill="#fff" stroke="#A7F3D0" stroke-width="1"/>
+              <text x="308" y="95" font-family="Inter,system-ui" font-size="11" font-weight="700" fill="#059669">Wellness Metrics</text>
+              <text x="308" y="115" font-family="Inter,system-ui" font-size="8" fill="#888">Sleep Quality</text>
+              <rect x="308" y="120" width="160" height="8" rx="4" fill="#D1FAE5"/>
+              <rect x="308" y="120" width="128" height="8" rx="4" fill="#059669"/>
+              <text x="476" y="128" font-family="Inter,system-ui" font-size="8" fill="#059669">80%</text>
+              <text x="308" y="148" font-family="Inter,system-ui" font-size="8" fill="#888">Stress Level</text>
+              <rect x="308" y="153" width="160" height="8" rx="4" fill="#FEE2E2"/>
+              <rect x="308" y="153" width="64" height="8" rx="4" fill="#EF4444"/>
+              <text x="476" y="161" font-family="Inter,system-ui" font-size="8" fill="#EF4444">40%</text>
+              <text x="308" y="181" font-family="Inter,system-ui" font-size="8" fill="#888">Hydration</text>
+              <rect x="308" y="186" width="160" height="8" rx="4" fill="#E0F2FE"/>
+              <rect x="308" y="186" width="120" height="8" rx="4" fill="#0284C7"/>
+              <text x="476" y="194" font-family="Inter,system-ui" font-size="8" fill="#0284C7">75%</text>
+              <rect x="40" y="184" width="520" height="188" rx="10" fill="#fff" stroke="#A7F3D0" stroke-width="1"/>
+              <text x="56" y="206" font-family="Inter,system-ui" font-size="11" font-weight="700" fill="#059669">Health Tracker</text>
+              <rect x="56" y="216" width="116" height="64" rx="8" fill="#F0FDF4"/>
+              <text x="114" y="244" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">7,842</text>
+              <text x="114" y="258" font-family="Inter,system-ui" font-size="7.5" fill="#888" text-anchor="middle">Steps Today</text>
+              <text x="114" y="270" font-family="Inter,system-ui" font-size="7" fill="#059669" text-anchor="middle">Goal: 10,000 ↑ 78%</text>
+              <rect x="180" y="216" width="116" height="64" rx="8" fill="#FFF3E8"/>
+              <text x="238" y="244" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#F97316" text-anchor="middle">2,140</text>
+              <text x="238" y="258" font-family="Inter,system-ui" font-size="7.5" fill="#888" text-anchor="middle">Calories Burned</text>
+              <text x="238" y="270" font-family="Inter,system-ui" font-size="7" fill="#F97316" text-anchor="middle">Goal: 2,500 ↑ 86%</text>
+              <rect x="304" y="216" width="116" height="64" rx="8" fill="#F0F9FF"/>
+              <text x="362" y="244" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#0284C7" text-anchor="middle">8h</text>
+              <text x="362" y="258" font-family="Inter,system-ui" font-size="7.5" fill="#888" text-anchor="middle">Sleep Duration</text>
+              <text x="362" y="270" font-family="Inter,system-ui" font-size="7" fill="#0284C7" text-anchor="middle">Recommended: 8h ✓</text>
+              <rect x="428" y="216" width="116" height="64" rx="8" fill="#FDF4FF"/>
+              <text x="486" y="244" font-family="Inter,system-ui" font-size="20" font-weight="700" fill="#9333EA" text-anchor="middle">94</text>
+              <text x="486" y="258" font-family="Inter,system-ui" font-size="7.5" fill="#888" text-anchor="middle">Wellness Score</text>
+              <text x="486" y="270" font-family="Inter,system-ui" font-size="7" fill="#9333EA" text-anchor="middle">Excellent ↑ 3pts</text>
+              <text x="56" y="306" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#111">Upcoming Appointments</text>
+              <rect x="56" y="314" width="488" height="24" rx="5" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="72" y="330" font-family="Inter,system-ui" font-size="8.5" fill="#111">Dr. Meera Nair — Cardiology</text>
+              <text x="350" y="330" font-family="Inter,system-ui" font-size="8" fill="#888">May 20, 2026 · 10:00 AM</text>
+              <rect x="450" y="317" width="72" height="16" rx="4" fill="#DCFCE7"/>
+              <text x="486" y="328" font-family="Inter,system-ui" font-size="7" fill="#16a34a" text-anchor="middle">Confirmed</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">HealTogether</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">Sikha Bibin <span class="tpl-meta-dot">•</span> 437 Clones</div>
+        </div>
+      </div>
+
+      <!-- FitPro GYM -->
+      <div class="tpl-card" onclick="openWorkspace('FitPro – GYM app','Base44 App · 122 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <defs>
+                <linearGradient id="fitbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#064E3B"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
+              </defs>
+              <rect width="600" height="396" fill="url(#fitbg)"/>
+              <rect width="600" height="42" fill="rgba(255,255,255,0.04)" stroke-bottom="rgba(255,255,255,0.06)"/>
+              <text x="20" y="26" font-family="Inter,system-ui" font-size="11" font-weight="700" fill="#84CC16">FitnessPro</text>
+              <text x="200" y="26" font-family="Inter,system-ui" font-size="8.5" fill="rgba(255,255,255,0.4)">Home · Workouts · Nutrition · Shop</text>
+              <rect x="520" y="12" width="60" height="18" rx="9" fill="#F97316"/>
+              <text x="550" y="24" font-family="Inter,system-ui" font-size="8" font-weight="600" fill="#fff" text-anchor="middle">JOIN</text>
+              <text x="40" y="82" font-family="Inter,system-ui" font-size="22" font-weight="800" fill="#fff">Unleash Your</text>
+              <text x="40" y="106" font-family="Inter,system-ui" font-size="22" font-weight="800" fill="#84CC16">Ultimate Potential</text>
+              <text x="40" y="128" font-family="Inter,system-ui" font-size="9" fill="rgba(255,255,255,0.5)">Premium fitness experience with state-of-the-art</text>
+              <text x="40" y="140" font-family="Inter,system-ui" font-size="9" fill="rgba(255,255,255,0.5)">equipment, expert trainers, and a community</text>
+              <rect x="40" y="155" width="130" height="28" rx="14" fill="#F97316"/>
+              <text x="105" y="173" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">Start Your Journey →</text>
+              <rect x="180" y="155" width="90" height="28" rx="14" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+              <text x="225" y="173" font-family="Inter,system-ui" font-size="9" fill="#fff" text-anchor="middle">Watch Tour</text>
+              <rect x="40" y="200" width="100" height="52" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="90" y="224" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#84CC16" text-anchor="middle">5000+</text>
+              <text x="90" y="238" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)" text-anchor="middle">Members</text>
+              <rect x="148" y="200" width="100" height="52" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="198" y="224" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#F97316" text-anchor="middle">24/7</text>
+              <text x="198" y="238" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)" text-anchor="middle">Open</text>
+              <rect x="256" y="200" width="100" height="52" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="306" y="224" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#84CC16" text-anchor="middle">50+</text>
+              <text x="306" y="238" font-family="Inter,system-ui" font-size="7" fill="rgba(255,255,255,0.4)" text-anchor="middle">Trainers</text>
+              <rect x="360" y="60" width="200" height="200" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <rect x="372" y="72" width="176" height="108" rx="8" fill="rgba(132,204,22,0.08)"/>
+              <text x="460" y="138" font-family="Inter,system-ui" font-size="28" fill="rgba(255,255,255,0.06)" text-anchor="middle">🏋️</text>
+              <text x="372" y="208" font-family="Inter,system-ui" font-size="9" fill="rgba(255,255,255,0.4)">Today's Featured</text>
+              <text x="372" y="222" font-family="Inter,system-ui" font-size="10" font-weight="700" fill="#fff">Full Body HIIT</text>
+              <text x="372" y="236" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.5)">45 min · 450 kcal · Intermediate</text>
+              <rect x="40" y="274" width="520" height="100" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <text x="56" y="296" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#fff">Today's Workout Plan</text>
+              <rect x="56" y="304" width="148" height="52" rx="7" fill="rgba(249,115,22,0.12)"/>
+              <text x="130" y="326" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#F97316" text-anchor="middle">Chest &amp; Triceps</text>
+              <text x="130" y="340" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.4)" text-anchor="middle">6 exercises · 45 min</text>
+              <rect x="212" y="304" width="148" height="52" rx="7" fill="rgba(132,204,22,0.12)"/>
+              <text x="286" y="326" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#84CC16" text-anchor="middle">Back &amp; Biceps</text>
+              <text x="286" y="340" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.4)" text-anchor="middle">7 exercises · 50 min</text>
+              <rect x="368" y="304" width="148" height="52" rx="7" fill="rgba(59,130,246,0.12)"/>
+              <text x="442" y="326" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="#3B82F6" text-anchor="middle">Cardio Blast</text>
+              <text x="442" y="340" font-family="Inter,system-ui" font-size="7.5" fill="rgba(255,255,255,0.4)" text-anchor="middle">HIIT · 30 min</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">FitPro – GYM app</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">Base44 App <span class="tpl-meta-dot">•</span> 122 Clones</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════ FINANCIAL ═══════ -->
+  <div class="tpl-section">
+    <div class="sec-header">
+      <span class="sec-title">Financial</span>
+      <a href="#" class="view-all">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="tpl-grid">
+
+      <!-- Enterprise Finance -->
+      <div class="tpl-card" onclick="openWorkspace('Enterprise Financial Dashboard','fintech_hub · 2,240 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#fff"/>
+              <rect width="600" height="40" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="20" y="25" font-family="Inter,system-ui" font-size="11" font-weight="700" fill="#111">Financial Dashboard</text>
+              <rect x="480" y="12" width="60" height="16" rx="8" fill="#F0FDF4"/>
+              <text x="510" y="23" font-family="Inter,system-ui" font-size="7.5" fill="#059669" text-anchor="middle">Q1 2025</text>
+              <rect x="20" y="48" width="560" height="66" rx="10" fill="linear-gradient(135deg,#F97316,#84CC16)"/>
+              <rect x="20" y="48" width="560" height="66" rx="10" fill="#F97316"/>
+              <text x="40" y="72" font-family="Inter,system-ui" font-size="10" fill="rgba(255,255,255,0.7)">Total Revenue</text>
+              <text x="40" y="96" font-family="Inter,system-ui" font-size="26" font-weight="800" fill="#fff">$2.84M</text>
+              <rect x="480" y="60" width="80" height="24" rx="6" fill="rgba(255,255,255,0.2)"/>
+              <text x="520" y="76" font-family="Inter,system-ui" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">↑ 24.6%</text>
+              <rect x="20" y="124" width="126" height="64" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="36" y="142" font-family="Inter,system-ui" font-size="7.5" fill="#888">Op. Profit</text>
+              <text x="36" y="162" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#111">$1.2M</text>
+              <text x="36" y="178" font-family="Inter,system-ui" font-size="7" fill="#16a34a">↑ 18.2%</text>
+              <rect x="154" y="124" width="126" height="64" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="170" y="142" font-family="Inter,system-ui" font-size="7.5" fill="#888">Net Income</text>
+              <text x="170" y="162" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#111">$482K</text>
+              <text x="170" y="178" font-family="Inter,system-ui" font-size="7" fill="#16a34a">↑ 31.4%</text>
+              <rect x="288" y="124" width="126" height="64" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="304" y="142" font-family="Inter,system-ui" font-size="7.5" fill="#888">Gross Margin</text>
+              <text x="304" y="162" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#111">68.4%</text>
+              <text x="304" y="178" font-family="Inter,system-ui" font-size="7" fill="#EF4444">↓ 1.2%</text>
+              <rect x="422" y="124" width="158" height="64" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="438" y="142" font-family="Inter,system-ui" font-size="7.5" fill="#888">Current Ratio</text>
+              <text x="438" y="162" font-family="Inter,system-ui" font-size="16" font-weight="700" fill="#111">3.6x</text>
+              <text x="438" y="178" font-family="Inter,system-ui" font-size="7" fill="#16a34a">↑ 0.4x</text>
+              <text x="20" y="216" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#111">Revenue by Month</text>
+              <rect x="20" y="224" width="360" height="140" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <rect x="40" y="314" width="30" height="34" rx="2" fill="#F97316" opacity="0.5"/>
+              <rect x="78" y="294" width="30" height="54" rx="2" fill="#F97316" opacity="0.6"/>
+              <rect x="116" y="274" width="30" height="74" rx="2" fill="#F97316" opacity="0.7"/>
+              <rect x="154" y="284" width="30" height="64" rx="2" fill="#F97316" opacity="0.65"/>
+              <rect x="192" y="264" width="30" height="84" rx="2" fill="#84CC16" opacity="0.7"/>
+              <rect x="230" y="244" width="30" height="104" rx="2" fill="#84CC16" opacity="0.85"/>
+              <rect x="268" y="234" width="30" height="114" rx="2" fill="#F97316"/>
+              <text x="40" y="360" font-family="Inter,system-ui" font-size="7" fill="#888" text-anchor="middle">Oct</text>
+              <text x="78" y="360" font-family="Inter,system-ui" font-size="7" fill="#888" text-anchor="middle">Nov</text>
+              <text x="116" y="360" font-family="Inter,system-ui" font-size="7" fill="#888" text-anchor="middle">Dec</text>
+              <text x="154" y="360" font-family="Inter,system-ui" font-size="7" fill="#888" text-anchor="middle">Jan</text>
+              <text x="192" y="360" font-family="Inter,system-ui" font-size="7" fill="#888" text-anchor="middle">Feb</text>
+              <text x="230" y="360" font-family="Inter,system-ui" font-size="7" fill="#888" text-anchor="middle">Mar</text>
+              <text x="268" y="360" font-family="Inter,system-ui" font-size="7" fill="#888" text-anchor="middle">Apr</text>
+              <rect x="392" y="224" width="188" height="140" rx="8" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="408" y="244" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#111">Top Categories</text>
+              <rect x="408" y="252" width="80" height="8" rx="3" fill="#F97316"/>
+              <text x="496" y="260" font-family="Inter,system-ui" font-size="7.5" fill="#888">SaaS · 42%</text>
+              <rect x="408" y="268" width="52" height="8" rx="3" fill="#84CC16"/>
+              <text x="468" y="276" font-family="Inter,system-ui" font-size="7.5" fill="#888">Services · 27%</text>
+              <rect x="408" y="284" width="36" height="8" rx="3" fill="#FDBA74"/>
+              <text x="452" y="292" font-family="Inter,system-ui" font-size="7.5" fill="#888">Hardware · 19%</text>
+              <rect x="408" y="300" width="22" height="8" rx="3" fill="#C4B5FD"/>
+              <text x="438" y="308" font-family="Inter,system-ui" font-size="7.5" fill="#888">Other · 12%</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">Enterprise Financial Dashboard</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">fintech_hub <span class="tpl-meta-dot">•</span> 2,240 Clones</div>
+        </div>
+      </div>
+
+      <!-- Marketing Funnel -->
+      <div class="tpl-card" onclick="openWorkspace('Marketing Funnel Analytics','growth_labs · 1,843 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <rect width="600" height="396" fill="#fff"/>
+              <rect width="600" height="40" fill="#fff" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="20" y="25" font-family="Inter,system-ui" font-size="11" font-weight="700" fill="#111">Marketing Funnel Analytics</text>
+              <text x="20" y="58" font-family="Inter,system-ui" font-size="8.5" fill="#888">Last 30 days · All channels</text>
+              <text x="20" y="84" font-family="Inter,system-ui" font-size="8.5" font-weight="600" fill="#555">Visitors</text>
+              <rect x="20" y="90" width="520" height="26" rx="5" fill="#F97316"/>
+              <text x="528" y="107" font-family="Inter,system-ui" font-size="9.5" font-weight="700" fill="#F97316" text-anchor="end">84.2K</text>
+              <text x="20" y="132" font-family="Inter,system-ui" font-size="8.5" font-weight="600" fill="#555">Leads</text>
+              <rect x="20" y="138" width="338" height="26" rx="5" fill="#84CC16"/>
+              <text x="528" y="155" font-family="Inter,system-ui" font-size="9.5" font-weight="700" fill="#84CC16" text-anchor="end">54.7K</text>
+              <text x="20" y="180" font-family="Inter,system-ui" font-size="8.5" font-weight="600" fill="#555">Qualified</text>
+              <rect x="20" y="186" width="197" height="26" rx="5" fill="#FDBA74"/>
+              <text x="528" y="203" font-family="Inter,system-ui" font-size="9.5" font-weight="700" fill="#FDBA74" text-anchor="end">32.1K</text>
+              <text x="20" y="228" font-family="Inter,system-ui" font-size="8.5" font-weight="600" fill="#555">Customers</text>
+              <rect x="20" y="234" width="94" height="26" rx="5" fill="#F97316" opacity="0.6"/>
+              <text x="528" y="251" font-family="Inter,system-ui" font-size="9.5" font-weight="700" fill="#F97316" text-anchor="end">15.2K</text>
+              <rect x="20" y="276" width="159" height="76" rx="7" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="34" y="302" font-family="Inter,system-ui" font-size="22" font-weight="700" fill="#111">18.1%</text>
+              <text x="34" y="318" font-family="Inter,system-ui" font-size="8" fill="#888">Conv. Rate</text>
+              <text x="34" y="334" font-family="Inter,system-ui" font-size="8" fill="#16a34a">↑ 2.4% vs prev.</text>
+              <rect x="190" y="276" width="159" height="76" rx="7" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="204" y="302" font-family="Inter,system-ui" font-size="22" font-weight="700" fill="#111">$48</text>
+              <text x="204" y="318" font-family="Inter,system-ui" font-size="8" fill="#888">CAC</text>
+              <text x="204" y="334" font-family="Inter,system-ui" font-size="8" fill="#EF4444">↑ $4 vs prev.</text>
+              <rect x="360" y="276" width="180" height="76" rx="7" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="374" y="302" font-family="Inter,system-ui" font-size="22" font-weight="700" fill="#111">4.2x</text>
+              <text x="374" y="318" font-family="Inter,system-ui" font-size="8" fill="#888">ROAS</text>
+              <text x="374" y="334" font-family="Inter,system-ui" font-size="8" fill="#16a34a">↑ 0.3x vs prev.</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">Marketing Funnel Analytics</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">growth_labs <span class="tpl-meta-dot">•</span> 1,843 Clones</div>
+        </div>
+      </div>
+
+      <!-- Crypto -->
+      <div class="tpl-card" onclick="openWorkspace('Crypto Trading Academy','anjum khan · 2,008 Clones')">
+        <div class="tpl-img">
+          <div class="tpl-img-inner">
+            <svg viewBox="0 0 600 396" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+              <defs>
+                <linearGradient id="cryptobg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+              </defs>
+              <rect width="600" height="396" fill="url(#cryptobg)"/>
+              <text x="300" y="36" font-family="Inter,system-ui" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">Master Crypto</text>
+              <text x="300" y="58" font-family="Inter,system-ui" font-size="20" font-weight="800" fill="#F97316" text-anchor="middle">Trading Academy</text>
+              <text x="300" y="78" font-family="Inter,system-ui" font-size="8.5" fill="rgba(255,255,255,0.5)" text-anchor="middle">From zero to pro trader. Learn strategies to unlock your</text>
+              <text x="300" y="90" font-family="Inter,system-ui" font-size="8.5" fill="rgba(255,255,255,0.5)" text-anchor="middle">financial style</text>
+              <rect x="40" y="108" width="248" height="180" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="56" y="130" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#F97316">BTC / USD</text>
+              <text x="56" y="152" font-family="Inter,system-ui" font-size="22" font-weight="800" fill="#fff">$67,842</text>
+              <text x="56" y="168" font-family="Inter,system-ui" font-size="8.5" fill="#84CC16">↑ 3.2% today</text>
+              <polyline points="56,260 80,245 104,250 128,235 152,240 176,220 200,230 224,215 248,210" fill="none" stroke="#F97316" stroke-width="2"/>
+              <polyline points="56,260 80,245 104,250 128,235 152,240 176,220 200,230 224,215 248,210 248,280 56,280" fill="rgba(249,115,22,0.1)" stroke="none"/>
+              <rect x="300" y="108" width="248" height="180" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="316" y="130" font-family="Inter,system-ui" font-size="10" font-weight="600" fill="#84CC16">ETH / USD</text>
+              <text x="316" y="152" font-family="Inter,system-ui" font-size="22" font-weight="800" fill="#fff">$3,204</text>
+              <text x="316" y="168" font-family="Inter,system-ui" font-size="8.5" fill="#84CC16">↑ 1.8% today</text>
+              <polyline points="316,260 340,255 364,248 388,252 412,242 436,250 460,238 484,228 508,220" fill="none" stroke="#84CC16" stroke-width="2"/>
+              <rect x="40" y="302" width="520" height="72" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <text x="56" y="322" font-family="Inter,system-ui" font-size="9" font-weight="600" fill="rgba(255,255,255,0.7)">Portfolio Performance</text>
+              <rect x="56" y="332" width="100" height="5" rx="2" fill="#F97316"/>
+              <text x="56" y="356" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.4)">Bitcoin 40%</text>
+              <rect x="164" y="332" width="75" height="5" rx="2" fill="#84CC16"/>
+              <text x="164" y="356" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.4)">Ethereum 30%</text>
+              <rect x="247" y="332" width="50" height="5" rx="2" fill="#FDBA74"/>
+              <text x="247" y="356" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.4)">Altcoins 20%</text>
+              <rect x="305" y="332" width="25" height="5" rx="2" fill="#C4B5FD"/>
+              <text x="305" y="356" font-family="Inter,system-ui" font-size="8" fill="rgba(255,255,255,0.4)">Stables 10%</text>
+            </svg>
+          </div>
+        </div>
+        <div class="tpl-info">
+          <div class="tpl-row1"><div class="tpl-name">Crypto Trading Academy</div><span class="tpl-free">Free</span></div>
+          <div class="tpl-meta">anjum khan <span class="tpl-meta-dot">•</span> 2,008 Clones</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════ FOOTER CTA ═══════ -->
+  <div class="footer-cta">
+    <div class="footer-cta-blobs">
+      <div class="fcb fcb1"></div>
+      <div class="fcb fcb2"></div>
+      <div class="fcb fcb3"></div>
+    </div>
+    <div class="footer-cta-content" style="padding:72px 24px;width:100%;display:flex;align-items:center;justify-content:center">
+      <div class="footer-cta-card">
+        <div class="footer-cta-title">So, what are we building?</div>
+        <button class="btn-footer">
+          Get started
+          <span class="btn-footer-arrow">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ─── INJECT HOVER OVERLAY BUTTONS INTO EVERY CARD ───
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tpl-card').forEach(card => {
+    const imgDiv = card.querySelector('.tpl-img');
+    if (!imgDiv) return;
+    // Get the template name from card's onclick
+    const onclickAttr = card.getAttribute('onclick') || '';
+    const nameMatch = onclickAttr.match(/openWorkspace\('([^']+)'/);
+    const templateName = nameMatch ? nameMatch[1] : 'Template';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'tpl-hover-overlay';
+    overlay.innerHTML = `
+      <button class="tpl-overlay-btn tpl-btn-use" onclick="event.stopPropagation(); openWorkspace('${templateName.replace(/'/g,"\\'")}','')">Use Template</button>
+      <button class="tpl-overlay-btn tpl-btn-view" onclick="event.stopPropagation(); openViewApp('${templateName.replace(/'/g,"\\'")}')">View App</button>
+    `;
+    imgDiv.appendChild(overlay);
+  });
+});
+
+// ─── NAVBAR DROPDOWN ───
+let openMenu = null;
+function toggleNav(name) {
+  const ni = document.getElementById('ni-' + name);
+  const dd = document.getElementById('dd-' + name);
+  if (!ni || !dd) return;
+  if (ni.classList.contains('open')) {
+    closeAll();
+  } else {
+    closeAll();
+    ni.classList.add('open');
+    openMenu = name;
+  }
+}
+function closeAll() {
+  document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+  openMenu = null;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-item')) closeAll();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeAll(); }
+});
+
+// ─── SHOW MORE CATEGORIES ───
+let catsOpen = false;
+function toggleCats() {
+  catsOpen = !catsOpen;
+  document.querySelectorAll('.extra-cats').forEach(el => el.classList.toggle('visible', catsOpen));
+  const btn = document.getElementById('show-more-btn');
+  btn.innerHTML = catsOpen
+    ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg> Show less'
+    : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Show more';
+}
+
+// ─── WORKSPACE / FULL PAGE NAVIGATION ───
+let savedScrollY = 0;
+let currentTemplate = null;
+
+function openWorkspace(name, meta) {
+  savedScrollY = window.scrollY;
+  currentTemplate = { name, meta };
+
+  // Push a new history state so browser back button works
+  history.pushState({ page: 'workspace', name, meta }, '', '#template/' + slugify(name));
+
+  _showWorkspace(name, meta);
+}
+
+function _showWorkspace(name, meta) {
+  // Update sidebar recent
+  const recentLabel = document.getElementById('ws-recent-app-name');
+  if (recentLabel) recentLabel.textContent = name;
+
+  // Show workspace page
+  const ws = document.getElementById('workspace-page');
+  ws.classList.add('visible');
+  document.body.style.overflow = 'hidden';
+
+  // Reset: hide app content, show loading
+  const loading = document.getElementById('ws-loading');
+  const appContent = document.getElementById('ws-app-content');
+  loading.style.display = 'flex';
+  appContent.classList.remove('visible');
+
+  // Update app title
+  document.getElementById('ws-app-title').textContent = name;
+
+  // Animate loading steps
+  const steps = [
+    'Creating Template...',
+    'Generating components...',
+    'Preparing screens...',
+    'Building app...',
+    'Almost ready...'
+  ];
+  const fill = document.getElementById('ws-progress-fill');
+  const stepEl = document.getElementById('ws-loading-step');
+
+  let i = 0;
+  fill.style.width = '0%';
+
+  const interval = setInterval(() => {
+    if (i >= steps.length) {
+      clearInterval(interval);
+      fill.style.width = '100%';
+      setTimeout(() => {
+        loading.style.display = 'none';
+        renderAppContent(name);
+        appContent.classList.add('visible');
+      }, 400);
+      return;
+    }
+    stepEl.textContent = steps[i];
+    fill.style.width = ((i + 1) / steps.length * 90) + '%';
+    i++;
+  }, 600);
+}
+
+function closeWorkspace() {
+  const ws = document.getElementById('workspace-page');
+  ws.classList.remove('visible');
+  document.body.style.overflow = '';
+
+  // Push back to marketplace state
+  history.pushState({ page: 'marketplace' }, '', window.location.pathname + window.location.search);
+
+  // Restore scroll position
+  setTimeout(() => {
+    window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+  }, 50);
+}
+
+// Handle browser back/forward
+window.addEventListener('popstate', (e) => {
+  if (e.state && e.state.page === 'workspace') {
+    _showWorkspace(e.state.name, e.state.meta);
+  } else {
+    // Going back to marketplace
+    const ws = document.getElementById('workspace-page');
+    if (ws.classList.contains('visible')) {
+      ws.classList.remove('visible');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      }, 50);
+    }
+  }
+});
+
+function slugify(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+// ─── RENDER DASHBOARD CONTENT PER TEMPLATE ───
+function renderAppContent(name) {
+  const area = document.getElementById('ws-content-area');
+  // Generic rich dashboard content
+  area.innerHTML = `
+    <div class="ws-kpi-row">
+      <div class="ws-kpi">
+        <div class="ws-kpi-label">Total Revenue <div class="ws-kpi-icon" style="background:#FFF3E8"><svg viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
+        <div class="ws-kpi-val">$284K</div>
+        <div class="ws-kpi-trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> 18.4% vs last month</div>
+      </div>
+      <div class="ws-kpi">
+        <div class="ws-kpi-label">Active Users <div class="ws-kpi-icon" style="background:#F0FDE4"><svg viewBox="0 0 24 24" fill="none" stroke="#84CC16" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
+        <div class="ws-kpi-val">12,841</div>
+        <div class="ws-kpi-trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> 6.2% vs last month</div>
+      </div>
+      <div class="ws-kpi">
+        <div class="ws-kpi-label">Completion Rate <div class="ws-kpi-icon" style="background:#EFF6FF"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div></div>
+        <div class="ws-kpi-val">67.3%</div>
+        <div class="ws-kpi-trend dn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg> 2.1% vs last month</div>
+      </div>
+      <div class="ws-kpi">
+        <div class="ws-kpi-label">Open Tasks <div class="ws-kpi-icon" style="background:#FFF3E8"><svg viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div>
+        <div class="ws-kpi-val">142</div>
+        <div class="ws-kpi-trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> 3 new today</div>
+      </div>
+    </div>
+    <div class="ws-row-2">
+      <div class="ws-widget">
+        <div class="ws-widget-header"><span class="ws-widget-title">Monthly Performance</span><span class="ws-widget-action">View report →</span></div>
+        <div class="ws-bar-chart">
+          ${['Oct','Nov','Dec','Jan','Feb','Mar','Apr'].map((m,i) => {
+            const h = [52,68,45,80,72,91,100][i];
+            const c = i >= 4 ? '#84CC16' : '#F97316';
+            return `<div class="ws-bar-item"><div class="ws-bar" style="height:${h}%;background:${c};opacity:0.85"></div><div class="ws-bar-label">${m}</div></div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="ws-widget">
+        <div class="ws-widget-header"><span class="ws-widget-title">Top Contributors</span><span class="ws-widget-action">See all →</span></div>
+        ${[['Riya K.','#F97316','Campaign mgmt','Done'],['Aryan S.','#8B5CF6','Landing page','Active'],['Neha M.','#84CC16','Content plan','Review'],['Amit P.','#3B82F6','Analytics','Active']].map(([n,c,t,s]) => `
+          <div class="ws-list-item">
+            <div class="ws-list-av" style="background:${c}">${n[0]}</div>
+            <div><div class="ws-list-title">${n}</div><div class="ws-list-sub">${t}</div></div>
+            <span class="ws-list-badge" style="background:${s==='Done'?'#DCFCE7':s==='Active'?'#FFF3E8':'#F5F5F5'};color:${s==='Done'?'#16A34A':s==='Active'?'#F97316':'#888'}">${s}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="ws-widget">
+      <div class="ws-widget-header"><span class="ws-widget-title">Recent Activity</span><span class="ws-widget-action">View all →</span></div>
+      <div class="ws-table-wrap">
+        <table class="ws-table">
+          <thead><tr><th>Task</th><th>Assignee</th><th>Due Date</th><th>Priority</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:500">Launch campaign optimization</td><td>Riya K.</td><td>May 15</td><td><span class="ws-badge" style="background:#FEF3C7;color:#D97706">High</span></td><td><span class="ws-badge" style="background:#DCFCE7;color:#16A34A">Done</span></td></tr>
+            <tr><td style="font-weight:500">Redesign landing page</td><td>Aryan S.</td><td>May 18</td><td><span class="ws-badge" style="background:#FEE2E2;color:#DC2626">Critical</span></td><td><span class="ws-badge" style="background:#FFF3E8;color:#F97316">Active</span></td></tr>
+            <tr><td style="font-weight:500">Content marketing strategy</td><td>Neha M.</td><td>May 22</td><td><span class="ws-badge" style="background:#DCFCE7;color:#16A34A">Normal</span></td><td><span class="ws-badge" style="background:#F5F5F5;color:#666">Review</span></td></tr>
+            <tr><td style="font-weight:500">Q2 analytics report</td><td>Amit P.</td><td>May 25</td><td><span class="ws-badge" style="background:#FEF3C7;color:#D97706">High</span></td><td><span class="ws-badge" style="background:#F5F5F5;color:#666">Backlog</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ─── VIEW APP (preview mode) ───
+function openViewApp(name) {
+  alert('Opening full preview for: ' + name + '\n\nThis would open a full-page preview with desktop / tablet / mobile modes.');
+}
+
+// ─── WORKSPACE NAV ───
+function wsNavClick(el, section) {
+  document.querySelectorAll('.ws-nav-item').forEach(n => n.classList.remove('ws-active'));
+  el.classList.add('ws-active');
+}
+</script>
+</body>
+</html>
